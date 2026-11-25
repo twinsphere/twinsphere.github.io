@@ -6,6 +6,17 @@ The twinsphere Cloud Platform follows the semantic versioning format in the form
 
 ---
 
+## Cloud 1.34
+
+*Not yet released*.
+
+**What's new:**
+
+- **[Management]** **Organization reader role**: the new `organization-reader` role gives read access to the whole
+    organization and all its tenants, without changing anything, for example for stakeholders, auditors and support
+    staff. Organization owners assign it like any organization role; in the Manage UI an organization reader sees the
+    same pages as an owner, without the actions that change something. See [Roles](management-roles.md)
+
 ## Cloud 1.33
 
 *Released on 01-Dec-2026*.
