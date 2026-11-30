@@ -18,7 +18,7 @@ Here is a list of all available roles and their permissions. You can assign them
 | tenant-semantic-connector-reader | cloud tenant | Read permissions for the semantic connector feature endpoints. Can read any submodel of the tenant |
 | tenant-semantic-connector-writer | cloud tenant | Read and write permissions for the semantic connector feature endpoints. Can create and replace any submodel of the tenant |
 | tenant-bnac-fulfillment-viewer | cloud tenant | Read permissions for the [SAP BNAC Fulfillment Service](cloud-bnac-fulfillment.md) endpoints |
-| tenant-bnac-fulfillment-operator | cloud tenant | Read and write permissions for the [SAP BNAC Fulfillment Service](cloud-bnac-fulfillment.md) endpoints. Can deliver any shell of the tenant, with the submodels it references, to SAP BNAC |
+| tenant-bnac-fulfillment-operator | cloud tenant | Read and write permissions for the [SAP BNAC Fulfillment Service](cloud-bnac-fulfillment.md) endpoints. Can query all shells and submodels of the tenant and deliver any shell with its submodels to SAP BNAC |
 <!-- markdownlint-enable line-length -->
 
 ## Permission matrix
@@ -60,10 +60,10 @@ gets through a feature rather than through the area's own endpoints: it is not l
 | tenant-metadata-reader | · | · | · | R | · | · | · | · |
 | tenant-push-service-writer | · | · | R*² | R*² | R+W | · | · | · |
 | tenant-push-service-reader | · | · | · | · | R | · | · | · |
-| tenant-search-user | · | · | R*³ | · | · | R | · | · |
-| tenant-semantic-connector-writer | · | · | R+W*⁴ | · | · | · | R+W | · |
-| tenant-semantic-connector-reader | · | · | R*⁵ | · | · | · | R | · |
-| tenant-bnac-fulfillment-operator | · | · | R*⁶ | · | · | · | · | R+W |
+| tenant-search-user | · | · | R | · | · | R | · | · |
+| tenant-semantic-connector-writer | · | · | R+W | · | · | · | R+W | · |
+| tenant-semantic-connector-reader | · | · | R | · | · | · | R | · |
+| tenant-bnac-fulfillment-operator | · | · | R | · | · | · | · | R+W |
 | tenant-bnac-fulfillment-viewer | · | · | · | · | · | · | · | R |
 
 <!-- markdownlint-enable line-length -->
@@ -72,16 +72,7 @@ gets through a feature rather than through the area's own endpoints: it is not l
 role assignments of the tenants it administers. Everything else in the Org area is reserved to organization owners.
 
 ² Push jobs can export any shell and submodel of the tenant to a push target, together with the concept descriptions
-the exported submodels reference. Registries and discovery are not exported.
-
-³ Search results contain the classifications and the technical properties (names and values) of every shell.
-
-⁴ Can create and replace any submodel, including its security attributes.
-
-⁵ Can read any submodel in its semantic form.
-
-⁶ Delivering a fulfillment sends the mapped shell and every submodel it references to SAP BNAC. Any shell of the
-tenant can be mapped.
+the exported submodels reference.
 
 ABAC policies restrict only the AAS data endpoints (shells, submodels, files). Grant the roles marked with `*` only
 to principals that may see all AAS data of the tenant, for example integration service accounts.
