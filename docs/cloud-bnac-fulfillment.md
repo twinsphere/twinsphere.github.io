@@ -1,9 +1,5 @@
 # SAP BNAC Fulfillment Service
 
-!!! warning
-    SAP BNAC Fulfillment Service is currently in **experimental** state and should only be used for prototypes /
-    experimentation.
-
 !!! warning "Known limitations"
     - **SAP BNAC expects one `DocumentVersion` per document.** It accepts a document with several, for example
       one per language, but your customer then sees only the one listed first in the Handover Documentation, with
@@ -60,7 +56,7 @@ detailed information on each parameter and return value.
 | Role | Access |
 |------|--------|
 | `tenant-bnac-fulfillment-viewer` | Read the configuration, the fulfillments and the jobs |
-| `tenant-bnac-fulfillment-operator` | Everything the viewer can, plus changing the configuration and starting syncs, deliveries and finalizations |
+| `tenant-bnac-fulfillment-operator` | Everything the viewer can, plus changing the configuration and starting syncs, deliveries and finalizations. Can also query all shells and submodels of the tenant, to choose the shell for a line item |
 
 <!-- markdownlint-enable line-length -->
 
@@ -240,6 +236,18 @@ Delivering a line item takes the following steps in SAP BNAC:
 Your customer then either confirms the result, or sends the request back to you. A request that comes back
 is picked up by the next sync and processed again like any other.
 
+### Follow the requests in the Manage UI
+
+In the [Manage UI](management-ui.md), open the tenant and go to **BNAC**. **Overview** shows the requests of the
+last 24 hours, the open issues and the numbers per partner.
+
+[![SAP BNAC overview in the Manage UI](img/twinsphere_manage_tenant_bnac_overview.png)](img/twinsphere_manage_tenant_bnac_overview.png)
+
+**List** shows the fulfillments with their state and line items. Filter them by state, partner and issue, and
+open a request to work on its line items.
+
+[![SAP BNAC fulfillment list in the Manage UI](img/twinsphere_manage_tenant_bnac_list.png)](img/twinsphere_manage_tenant_bnac_list.png)
+
 ### Equipment request status (BNAC side)
 
 The `requestStatusCode` of a fulfillment is the status of the equipment request in SAP BNAC, as of
@@ -283,9 +291,6 @@ The first three states follow from the line items and change whenever a line ite
 SAP BNAC reports line items that were added or removed. A `finalized` or `closed` fulfillment becomes
 `open`, `partially-fulfilled` or `fulfilled` again when its request returns to In Process or Submitted.
 
-The `lastError` of a fulfillment tells why the last sync or finalization of the request as a whole did not
-succeed. It is absent once a later attempt succeeds.
-
 ### Line item states
 
 <!-- markdownlint-disable line-length -->
@@ -325,21 +330,50 @@ twinsphere never overwrites equipment it did not deliver. An `external` line ite
 `equipment-assigned` and cannot be mapped or delivered. It returns to `unmatched` once the equipment is
 removed from the line item in SAP BNAC.
 
-Every sync compares the line items with what SAP BNAC reports for them. The `lastError` of a line item tells
-why its last delivery did not succeed, or which difference the sync found, for example:
-
-- **Your customer rejected the equipment.** The line item stays `equipment-assigned` and keeps the error.
-  Correct the data and [deliver](#deliver-a-line-item) the line item again, or [pin](#pin-a-shell) another
-  shell.
-- **The equipment was removed from the line item in SAP BNAC.** The line item returns to `matched`. In
-  automatic processing, the same sync delivers it again; in manual processing, deliver it yourself.
-- **SAP BNAC reports equipment other than the one twinsphere assigned.** The line item keeps the error, so
-  that you can check the line item in SAP BNAC.
-
-The `warnings` of a line item list what your customer receives differently from what the shell holds, see
-[Warnings](#warnings).
+When the equipment twinsphere assigned is removed from the line item in SAP BNAC, the line item returns to
+`matched`. In automatic processing, the same sync delivers it again; in manual processing, deliver it yourself.
 
 A line item that SAP BNAC no longer reports is removed from the fulfillment.
+
+### Errors
+
+A fulfillment and each of its line items have a list of `errors`. The list is empty when nothing is wrong. Every
+error has a `code` and a `message`:
+
+```json
+"errors": [
+  { "code": "delivery-failed", "message": "SAP BNAC did not answer the upload in time" }
+]
+```
+
+A list can hold several errors, the most recent one last. A failed sync, finalization or delivery replaces its own previous error and leaves the others.
+
+<!-- markdownlint-disable line-length -->
+
+| Code | On | Meaning | Removed when |
+|------|----|---------|--------------|
+| `sync-failed` | Fulfillment | The request or its line items could not be read from SAP BNAC, or the fulfillment could not be updated | A sync succeeds |
+| `matching-failed` | Fulfillment | Matching stopped before it reached every line item. A line item without a shell is not an error | A sync succeeds |
+| `finalization-failed` | Fulfillment | The finalization failed | A finalization succeeds, or the request is closed |
+| `partner-mismatch` | Line item | The shell is not meant for the partner of the request | A delivery succeeds, or the line item gets another shell |
+| `shell-missing` | Line item | The shell no longer exists | As above |
+| `package-refused` | Line item | twinsphere or SAP BNAC refused the package for its content. The message names every element to fix | As above |
+| `sap-import-error` | Line item | SAP BNAC imported the package but reported an error on one of its objects. The delivery stops before the equipment is published | As above |
+| `delivery-failed` | Line item | The upload, the sharing or the assignment failed for another reason | As above |
+| `rejected-by-requester` | Line item | Your customer rejected the equipment. Correct the data and [deliver](#deliver-a-line-item) the line item again, or [pin](#pin-a-shell) another shell | SAP BNAC no longer reports the rejection |
+| `equipment-mismatch` | Line item | SAP BNAC reports equipment other than the one twinsphere assigned | SAP BNAC reports the equipment twinsphere assigned |
+| `unknown` | Line item | The error was recorded before errors had codes | The next sync runs |
+
+<!-- markdownlint-enable line-length -->
+
+Finalizing a request removes the errors of the fulfillment, but not those of its line items.
+
+A line item can be `equipment-assigned` and still have a delivery error. The equipment of an earlier delivery is
+then still assigned, and a later delivery failed.
+
+!!! note
+    `lastError` is deprecated, please use `errors` instead. It is still returned and holds the `message` of the
+    last entry of `errors`.
 
 ## Processing modes
 
@@ -353,7 +387,7 @@ its own. Give your shells the ID Link of their device, or mark them with the ext
 answered without any further action.
 
 Line items that cannot be answered stay open, and the sync tries again the next time. A line item whose
-delivery failed carries the reason in its `lastError` and is delivered again by the next sync.
+delivery failed carries the reason in its `errors` and is delivered again by the next sync.
 
 With `autoFinalize` set to `true`, a sync finalizes a request once it is `fulfilled` and no line item carries
 an error. A request whose customer rejected one of the equipment is therefore not finalized again until
@@ -408,9 +442,8 @@ line item:
    whose ID Link's shell already answers another line item.
 
 In both steps, a shell that names another partner is never used, and a shell that names no partner is used only
-while you have a single partner. When the partner rule is all that keeps shells from a line item, its `lastError` says
-so. When several shells are equally suitable, the one with more `twinsphere.io/bnac/` extensions is used; the
-choice is always the same for the same shells.
+while you have a single partner. When several shells are equally suitable, the one with more
+`twinsphere.io/bnac/` extensions is used; the choice is always the same for the same shells.
 
 Only its ID Link can match a line item that lacks the purchase order or the line.
 
@@ -442,7 +475,7 @@ A typical client does the following:
 
 SAP BNAC creates the equipment from the AAS package twinsphere delivers. The package contains the shell and
 those of its submodels SAP BNAC imports; every other submodel is left out, and so are the shell's references
-to it. A package SAP BNAC does not accept fails the delivery with SAP BNAC's reason in `lastError`.
+to it.
 
 <!-- markdownlint-disable line-length -->
 
@@ -457,6 +490,10 @@ to it. A package SAP BNAC does not accept fails the delivery with SAP BNAC's rea
 Only the highest version of each submodel is delivered, and only one submodel of each, so a shell with
 two of the delivered version is refused with an error on the line item, and so is a shell without a nameplate.
 Other submodels, for example a Carbon Footprint, are left out, because SAP BNAC would ignore them.
+
+The shell's `specificAssetIds` are left out of the package as well. SAP BNAC accepts at most one per shell and
+does not use it. It creates the equipment from the `globalAssetId`, the shell's `id` and the serial number on
+the nameplate. The shell in twinsphere is not changed.
 
 SAP BNAC identifies equipment by the serial number of the device. Delivering a shell again therefore updates
 the existing equipment instead of creating a second one.
@@ -491,16 +528,9 @@ language. The versions SAP BNAC adds when a line item is delivered again are not
 
 ### Warnings
 
-What SAP BNAC would reject the whole package for is refused before the upload, with a `lastError` on the line
-item that names every element to fix:
-
-- a File without a value, or one whose attachment no longer exists,
-- a Blob in any delivered submodel,
-- an attached file whose name has a space, the shell's thumbnail included.
-
-Everything else SAP BNAC takes, even where your customer then receives less than the shell holds. The delivery
-goes ahead, and the line item gets a warning for each kind of problem, listing every file or document it
-concerns:
+A line item has a list of `warnings`, each with a `code` and a `message`. A warning tells that a delivery went
+through with less than the shell holds, or why the line item got no shell. Warnings never hold back
+`autoFinalize`.
 
 <!-- markdownlint-disable line-length -->
 
@@ -511,12 +541,15 @@ concerns:
 | `file-name-not-supported` | A file name with characters such as umlauts | The document without its file |
 | `several-document-versions` | A document with more than one `DocumentVersion` in the delivered Handover Documentation, see [Document languages](#document-languages) | Only the first `DocumentVersion` |
 | `sap-import-warning` | A finding SAP BNAC reports on the import, such as a shell without a display name | Depends on the finding |
+| `no-shell-for-partner` | Shells answer the line item, but none of them is meant for the partner of the request, see [Matching shells](#matching-shells) | Nothing. The line item stays `unmatched` |
 
 <!-- markdownlint-enable line-length -->
 
-Warnings describe the latest delivery of the line item. The next delivery replaces them, and they are removed
-when the line item gives up its equipment. Unlike `lastError`, they never hold back `autoFinalize`. They are in
-every line item (`warnings: [{ "code": …, "message": … }]`) and in the result of the `deliver-item` job.
+- The first five come from a delivery. The message lists every file or document the warning concerns. The next
+  delivery replaces them, and they are removed when the line item gives up its equipment. The result of the
+  `deliver-item` job lists them as well.
+- `no-shell-for-partner` comes from matching. It is removed once the line item gets a shell. In manual processing,
+  nothing is matched, so a sync removes it.
 
 ## Endpoints
 
@@ -529,6 +562,8 @@ the Sphere Server Swagger documentation on your tenant, at `/sphere/swagger/inde
 | Operation | Method | Endpoint | Execution | Description |
 |-----------|--------|----------|-----------|-------------|
 | List fulfillments | `GET` | `/sphere/api/v1/bnac/fulfillments` | sync | Lists the fulfillments, newest first |
+| Count fulfillments | `GET` | `/sphere/api/v1/bnac/fulfillments/insights/counts` | sync | Counts the fulfillments, in total and per state, partner, issue or code |
+| Fulfillment activity | `GET` | `/sphere/api/v1/bnac/fulfillments/insights/activity` | sync | Counts the fulfillments received, finalized and closed in a period |
 | Get fulfillment | `GET` | `/sphere/api/v1/bnac/fulfillments/{fulfillmentId}` | sync | Returns one fulfillment with its line items |
 | List line items | `GET` | `/sphere/api/v1/bnac/fulfillments/{fulfillmentId}/items` | sync | Returns the line items of a fulfillment |
 | Get line item | `GET` | `/sphere/api/v1/bnac/fulfillments/{fulfillmentId}/items/{itemId}` | sync | Returns one line item |
@@ -539,6 +574,7 @@ the Sphere Server Swagger documentation on your tenant, at `/sphere/swagger/inde
 | Deliver a line item | `POST` | `/sphere/api/v1/bnac/fulfillments/{fulfillmentId}/items/{itemId}/deliver` | async (job) | Queues the delivery of one line item |
 | Finalize a request | `POST` | `/sphere/api/v1/bnac/fulfillments/{fulfillmentId}/finalize` | async (job) | Queues the finalization of a request |
 | List jobs | `GET` | `/sphere/api/v1/bnac/fulfillments/jobs` | sync | Lists the jobs, newest first |
+| Count jobs | `GET` | `/sphere/api/v1/bnac/fulfillments/jobs/insights/counts` | sync | Counts the jobs, in total and per state |
 | Get job | `GET` | `/sphere/api/v1/bnac/fulfillments/jobs/{jobId}` | sync | Returns one job |
 
 <!-- markdownlint-enable line-length -->
@@ -556,6 +592,9 @@ the Sphere Server Swagger documentation on your tenant, at `/sphere/swagger/inde
 | `bnacBusinessPartnerId` | Business partner id of the requester in SAP BNAC, which also finds requests from partners that are not configured |
 | `equipmentRequestId` | Id of the equipment request in SAP BNAC |
 | `caseId` | Case number SAP BNAC shows for the equipment request |
+| `issue` | `error`: at least one error. `warning`: at least one warning. `none`: neither. Or the code of an [error](#errors) or a [warning](#warnings), for example `delivery-failed` |
+| `discoveredFrom` | Only fulfillments discovered at this time or later |
+| `discoveredTo` | Only fulfillments discovered before this time |
 | `limit` | Page size, at most 50. Defaults to 25 |
 | `cursor` | Cursor from `paging_metadata` of the previous page, see [Pagination](cloud-documentation.md#pagination) |
 
@@ -575,13 +614,16 @@ Different parameters are combined, so a fulfillment has to match all of them.
       "equipmentRequestId": "{equipment-request-id}",
       "caseId": "1000123",
       "description": "Pumps for plant extension",
+      "priority": "medium",
       "requesterBnacBusinessPartnerId": "{partner-business-partner-id}",
       "partnerId": "musterchemie",
       "authorizationGroupId": "{partner-authorization-group-id}",
       "requestStatusCode": "5",
       "discoveredAt": "2026-09-28T09:15:02+00:00",
       "lastSyncedAt": "2026-09-28T10:15:04+00:00",
+      "lastActivityAt": "2026-09-28T09:16:40+00:00",
       "state": "partially-fulfilled",
+      "errors": [],
       "items": [
         {
           "identifier": "{item-id-1}",
@@ -596,6 +638,7 @@ Different parameters are combined, so a fulfillment has to match all of them.
           "matchSource": "automatic",
           "matchedOn": "id-link",
           "assignedEquipmentId": "{equipment-id}",
+          "errors": [],
           "warnings": []
         },
         {
@@ -605,6 +648,7 @@ Different parameters are combined, so a fulfillment has to match all of them.
             "purchaseOrderLineItem": "00020"
           },
           "state": "unmatched",
+          "errors": [],
           "warnings": []
         }
       ]
@@ -615,6 +659,158 @@ Different parameters are combined, so a fulfillment has to match all of them.
 
 Fields without a value are left out of the response. What your customer asked for on a line item is grouped
 under `requested`; the other fields describe twinsphere's answer.
+
+<!-- markdownlint-disable line-length -->
+
+| Field | Meaning |
+|-------|---------|
+| `priority` | The priority your customer gave the request in SAP BNAC: `low`, `medium` or `high` |
+| `lastActivityAt` | When the fulfillment last changed. A sync that finds nothing new only moves `lastSyncedAt` |
+| `finalizedAt` | When twinsphere finalized the request. Only set while the fulfillment is `finalized` |
+| `closedAt` | When twinsphere saw that the request had ended without being finalized. Only set while the fulfillment is `closed` |
+| `closedReason` | Why the request is closed, see below. Only set while the fulfillment is `closed` |
+
+<!-- markdownlint-enable line-length -->
+
+`priority`, `finalizedAt` and `closedAt` are left out for a request that ended before twinsphere recorded them.
+
+<!-- markdownlint-disable line-length -->
+
+| `closedReason` | Meaning |
+|----------------|---------|
+| `deleted` | The request was deleted in SAP BNAC |
+| `rejected` | The request was rejected in SAP BNAC |
+| `completed-elsewhere` | The request was completed without twinsphere, for example by hand in SAP BNAC |
+| `confirmed` | Your customer had already confirmed the request when twinsphere saw that it had ended |
+
+<!-- markdownlint-enable line-length -->
+
+### Count fulfillments
+
+> `GET https://{twinsphereTenantURL}/sphere/api/v1/bnac/fulfillments/insights/counts`
+
+Takes the filters of the [list](#list-fulfillments) and these parameters:
+
+<!-- markdownlint-disable line-length -->
+
+| Parameter | Description |
+|-----------|-------------|
+| `facet` | Adds the counts per `state`, `partner`, `issue`, `error-code` or `warning-code`. Repeat it for several |
+| `changedSince` | Only fulfillments whose `lastActivityAt` is later than this time |
+
+<!-- markdownlint-enable line-length -->
+
+#### Example Response (200 OK)
+
+`?state=open&state=partially-fulfilled&state=fulfilled&facet=state&facet=partner&facet=issue&facet=error-code`
+
+```json
+{
+  "asOf": "2026-09-28T10:20:00+00:00",
+  "total": 94,
+  "byState": [
+    { "state": "open", "count": 18 },
+    { "state": "partially-fulfilled", "count": 41 },
+    { "state": "fulfilled", "count": 35 },
+    { "state": "partner-not-configured", "count": 2 },
+    { "state": "finalized", "count": 1790 },
+    { "state": "closed", "count": 9 }
+  ],
+  "byPartner": [
+    { "partnerId": "musterchemie", "count": 60 },
+    { "partnerId": "nordwerk", "count": 34 }
+  ],
+  "byIssue": [
+    { "issue": "error", "count": 10 },
+    { "issue": "warning", "count": 15 },
+    { "issue": "none", "count": 72 }
+  ],
+  "byErrorCode": [
+    { "code": "delivery-failed", "count": 6 },
+    { "code": "equipment-mismatch", "count": 0 },
+    { "code": "finalization-failed", "count": 0 },
+    { "code": "matching-failed", "count": 0 },
+    { "code": "package-refused", "count": 0 },
+    { "code": "partner-mismatch", "count": 0 },
+    { "code": "rejected-by-requester", "count": 5 },
+    { "code": "sap-import-error", "count": 0 },
+    { "code": "shell-missing", "count": 0 },
+    { "code": "sync-failed", "count": 0 },
+    { "code": "unknown", "count": 0 }
+  ]
+}
+```
+
+- A facet ignores the filter on its own field.
+- A fulfillment with an error and a warning counts under both.
+
+### Fulfillment activity
+
+> `GET https://{twinsphereTenantURL}/sphere/api/v1/bnac/fulfillments/insights/activity`
+
+Counts the fulfillments received, finalized and closed in a period.
+
+| Parameter | Description |
+|-----------|-------------|
+| `from` | Start of the period. Required |
+| `to` | End of the period, exclusive. Required. Later than `from` and at most 36 hours after it |
+| `partnerId` | Only fulfillments of this partner. Repeat it for several |
+| `bnacBusinessPartnerId` | Only fulfillments of this requester. Repeat it for several |
+
+#### Example Response (200 OK)
+
+`?from=2026-09-28T08:00:00Z&to=2026-09-28T10:00:00Z`
+
+```json
+{
+  "from": "2026-09-28T08:00:00+00:00",
+  "to": "2026-09-28T10:00:00+00:00",
+  "received": 5,
+  "finalized": 3,
+  "closed": 1,
+  "averageSecondsToFinalize": 3300,
+  "intervals": [
+    {
+      "start": "2026-09-28T08:00:00+00:00",
+      "received": 3,
+      "byState": [
+        { "state": "open", "count": 1 },
+        { "state": "partially-fulfilled", "count": 0 },
+        { "state": "fulfilled", "count": 0 },
+        { "state": "partner-not-configured", "count": 0 },
+        { "state": "finalized", "count": 2 },
+        { "state": "closed", "count": 0 }
+      ]
+    },
+    {
+      "start": "2026-09-28T09:00:00+00:00",
+      "received": 2,
+      "byState": [
+        { "state": "open", "count": 1 },
+        { "state": "partially-fulfilled", "count": 0 },
+        { "state": "fulfilled", "count": 0 },
+        { "state": "partner-not-configured", "count": 0 },
+        { "state": "finalized", "count": 0 },
+        { "state": "closed", "count": 1 }
+      ]
+    }
+  ],
+  "byPartner": [
+    { "partnerId": "musterchemie", "received": 3, "finalized": 3, "closed": 0, "averageSecondsToFinalize": 3300 },
+    { "partnerId": "nordwerk", "received": 2, "finalized": 0, "closed": 1 }
+  ]
+}
+```
+
+- `received` counts the fulfillments discovered in the period. `finalized` and `closed` count the requests that
+  ended in the period. Such a request can have been received before the period.
+- `averageSecondsToFinalize` is the average time from discovery to finalization of the requests finalized in the
+  period. It is left out when none was finalized.
+- `intervals` has one entry per UTC hour the period touches, also for an hour without fulfillments. A period that
+  starts within an hour touches one more hour, so 36 hours can give 37 entries.
+- `byState` counts the fulfillments received in that hour by the state they are in now.
+- `byPartner` lists the partners with a fulfillment received or ended in the period, most received first.
+  Fulfillments without a configured partner are one entry with `"partnerId": null`.
 
 ### Syncs
 
@@ -635,7 +831,7 @@ after you created the shells for it, instead of waiting for the next hourly sync
 
 !!! note
     A sync job succeeds even when single line items could not be delivered. It fails only when the request
-    itself could not be processed. Check the `lastError` of the fulfillment and of its line items to see what
+    itself could not be processed. Check the `errors` of the fulfillment and of its line items to see what
     did not go through.
 
 ### Pin a shell
@@ -678,9 +874,12 @@ open until you pin a shell.
 Queues the delivery of the line item's shell. Use it to deliver a pinned shell in manual processing, and to
 deliver a line item again after its shell or submodels changed, so that the equipment in SAP BNAC is updated.
 
-Before sending, the delivery checks again that the shell is meant for the partner. If it is not, the line item
-carries the reason in its `lastError`. A shell matched automatically is also released, and the line item returns
-to `unmatched`, as long as nothing was shared yet; a pinned shell stays.
+Before sending, the delivery checks again that the shell still exists and is meant for the partner. If not:
+
+- A shell that was matched automatically and is not shared yet is released. The line item returns to
+  `unmatched`. It gets the warning `no-shell-for-partner` when the partner was the reason.
+- Any other shell stays, for example a pinned one. The line item gets the error `partner-mismatch` or
+  `shell-missing`.
 
 ### Finalize a request
 
@@ -743,6 +942,7 @@ header. Get the job from there until its `state` is `succeeded` or `failed`.
 |-------|--------|
 | `kind` | `tenant-sync` (sync all), `sync-fulfillment`, `deliver-item`, `finalize` |
 | `trigger` | `user-request` when started through the API, `schedule` for the hourly sync and the fulfillment syncs it queues |
+| `parentJobId` | The `tenant-sync` job that queued this `sync-fulfillment` job. Left out for all other jobs |
 | `state` | `pending` (waiting to start), `running`, `succeeded`, `failed` |
 | `error` | Why the job failed. Only set when `state` is `failed` |
 | `result` | `summary` for `tenant-sync`, `delivery` for `deliver-item`. Only set when `state` is `succeeded` |
@@ -750,7 +950,8 @@ header. Get the job from there until its `state` is `succeeded` or `failed`.
 <!-- markdownlint-enable line-length -->
 
 `GET /sphere/api/v1/bnac/fulfillments/jobs` lists the jobs, newest first. Filter them by `kind`, `state`,
-`trigger` and `fulfillmentId`, with the same rules and paging as the [fulfillment list](#list-fulfillments).
+`trigger`, `fulfillmentId` and `parentJobId`, with the same rules and paging as the
+[fulfillment list](#list-fulfillments).
 
 ### How jobs run
 
