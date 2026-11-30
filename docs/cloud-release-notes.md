@@ -8,40 +8,83 @@ The twinsphere Cloud Platform follows the semantic versioning format in the form
 
 ## Cloud 1.33
 
-*Not yet released*.
+*Released on 01-Dec-2026*.
 
 **Breaking changes:**
 
-- **[API]** **Error codes**: the `code` of an error message now identifies the error case, for example `aas-not-found`
-    or `validation-failed`, instead of repeating the HTTP status (for example `"404"`). This applies to the Cloud API,
-    the Manage API and the ID Resolver. The HTTP status codes do not change, except that a service the Cloud API
-    depends on, such as the file storage, failing now answers `502` instead of `500`. `QUOTA_EXCEEDED`, `LIMIT_EXCEEDED`,
-    `PAYLOAD_TOO_LARGE` and `TENANT_MAINTENANCE` keep their spelling, while `AASXFileValidation` and
-    `Vdi2770FileValidation` become `invalid-aasx-file` and `invalid-vdi2770-file`. All codes are listed in
-    [Error Codes](error-codes.md). The `timestamp` of an error message now carries its time zone, for example
-    `2026-11-06T09:41:12.1234567Z`
-- **[API]** Metamodel validation errors no longer start with a summary message. Each violation is its own message, with
-    the violated rule as code and the path to the offending element at the end of the text
 - **[Filter]** Removed the Shell Filter Queries endpoint (`POST /filter/shells`), deprecated since Cloud 1.28 —
     please use the AAS [Query Language](cloud-documentation.md#query-language) (`POST /query/shells`) instead. File
     Filter Queries (`POST /filter/files`) are not affected
-- **[Security]** Security attributes on files keep their case, so an access policy matches a file exactly like the
-    Shell or Submodel it inherited its attributes from. File Filter Queries (`POST /filter/files`) therefore match
-    security attributes in their exact case, except for the `twinsphere.io/security-attribute/` prefix. All other file
-    attributes stay case-insensitive
 
 **What's new:**
 
-- **[API]** Error texts name resources and properties as you know them from the API, and unexpected errors no longer
-    expose internal details. Error responses carry the `correlationId` of the request
-- **[API]** Standard ("Explicit") Submodel Registry with the IDTA profiles SSP-001 and SSP-003 (bulk operations),
+- **[ManageUI]** **BNAC Connector UI** - the tenant's **BNAC** page shows an overview of the requests and lists
+    them. Open a request to sync it, pin or release shells, deliver line items and finalize it. See
+    [Follow the requests in the Manage UI](cloud-bnac-fulfillment.md#follow-the-requests-in-the-manage-ui).
+- **[ManageUI]** **Access policies** - create, edit and delete the [ABAC](cloud-abac.md) policies of a tenant, and
+    check what a user, group or service account may access and which policies grant it
+- **[BNAC]** **Insights** - new endpoints count the fulfillments per state, partner, issue or code, and the
+    requests received, finalized and closed in a period. The fulfillment list can be filtered by issue and by the
+    time of discovery. See [Count fulfillments](cloud-bnac-fulfillment.md#count-fulfillments) and
+    [Fulfillment activity](cloud-bnac-fulfillment.md#fulfillment-activity).
+- **[BNAC]** **Errors with codes** - a fulfillment and each of its line items have a list of `errors`, each with a
+    `code` and a `message`. The code tells a failed sync, delivery or finalization apart. See
+    [Errors](cloud-bnac-fulfillment.md#errors).
+- **[API]** **Submodel Registry** with the IDTA profiles SSP-001 and SSP-003 (bulk operations),
     available under the instance name of your shell registry, see
     [Standard Submodel Registry](cloud-documentation.md#standard-explicit-submodel-registry)
-- **[Security]** Your tenant's APIs and twinsphere Viewer can be restricted to the IP ranges you provide, see
+- **[Security]** Your tenant's APIs and twinsphere Viewer can be **restricted** to the **IP ranges** you provide, see
     [IP Allowlist](cloud-ip-allowlist.md)
 - **[SphereAPI]** **Exact and live statistics** - the counts of shells, submodels, concept descriptions, files,
     asset links and descriptors are exact and follow every change within seconds, where they were hourly estimates
     before. See [Statistics](cloud-statistics.md).
+
+**Important changes:**
+
+- **[Security]** `tenant-semantic-connector-writer` can now read all AAS data of the tenant, and
+    `tenant-bnac-fulfillment-operator` can read and query it. See [Roles](management-roles.md)
+- **[API]** The implicit shell and submodel registries announce the latest API version in their descriptors:
+    `AAS-3.1` and `SUBMODEL-3.1`, with an `href` under `/api/v3.1/`
+- **[ManageUI]** A session ends 4 hours after sign-in.
+- **[BNAC]** A fulfillment has the `priority` your customer gave the request in SAP BNAC: `low`, `medium` or `high`
+- **[BNAC]** The package delivered to SAP BNAC no longer contains the shell's `specificAssetIds`. SAP BNAC refused
+    a shell with more than one. See [Data requirements](cloud-bnac-fulfillment.md#data-requirements).
+- **[API]** **Error codes**: the `code` of an error message now identifies the error case, for example `aas-not-found`
+    or `validation-failed`, instead of repeating the HTTP status (for example `"404"`). All codes are listed in
+    [Error Codes](error-codes.md).
+- **[Security]** Security attributes on files keep their case, so an access policy matches a file exactly like the
+    Shell or Submodel it inherited its attributes from. File Filter Queries (`POST /filter/files`) therefore match
+    security attributes in their exact case, except for the `twinsphere.io/security-attribute/` prefix. All other file
+    attributes stay case-insensitive
+- **[Deprecation]** **[BNAC]** The `lastError` of a fulfillment and of its line items is deprecated — please use
+    `errors` instead. `lastError` is still returned and holds the message of the last entry of `errors`
+- **[API]** The [shell](cloud-documentation.md#standard-explicit-shell-registry) and
+    [submodel](cloud-documentation.md#standard-explicit-submodel-registry) registries name the descriptor lists as
+    IDTA does: `extensions`, `specificAssetIds` and `submodelDescriptors`. A request with the old names
+    `extension`, `specificAssetId` or `submodelDescriptor` is answered with `400`. Stored descriptors are migrated,
+    and empty lists are left out
+- **[API]** Descriptors are validated as IDTA specifies them, for example an endpoint requires `interface` and `href`
+- **[SphereAPI]** The [statistics](cloud-statistics.md) response no longer contains `lastCollectedAt`
+- **[API]** Times in query parameters accept only ISO 8601, for example `2026-11-30` or `2026-11-30T08:00:00Z`. A
+    time without a time zone is read as UTC, and the `+` of an offset has to be sent as `%2B`. Other formats are
+    answered with `400`. This applies to the statistics, the SAP BNAC Fulfillment Service and the activity of the
+    Manage API
+
+**Fixes:**
+
+- **[BNAC]** The error of a failed sync is now also removed by the next successful sync when the request has
+    ended, waits for your customer or has no configured partner
+- **[BNAC]** A failed sync no longer replaces the error of a failed finalization
+- **[BNAC]** A line item that is delivered again keeps the error when that delivery fails. Before, the next sync
+    removed it
+- **[BNAC]** A shell that was matched automatically and deleted before its delivery is released, so that another
+    shell can be matched
+- **[API]** `Location` headers use `https` instead of `http`
+- **[API]** An import that is refused for its upload answers `400` instead of `500`
+- **[Events]** No change is lost anymore when the event processing restarts or fails, or when old events are
+    cleaned up. This affects the MQTT change events and the AAS Query Language
+- **[Events]** Deleting a shell or submodel that is already deleted no longer sends a second deleted event
+- **[ManageUI]** Signing out of twinsphere ID no longer asks which account to sign out of
 
 ---
 
