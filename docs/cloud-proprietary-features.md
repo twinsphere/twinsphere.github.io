@@ -10,7 +10,7 @@ In addition to the IDTA AAS API Specification, twinsphere offers supplementary p
 - [Events](cloud-events.md)
 - [Search](cloud-search.md)
 - [Push Service](cloud-push-service.md)
-- [SAP BNAC Fulfillment Service](cloud-bnac-fulfillment.md) (experimental)
+- [SAP BNAC Fulfillment Service](cloud-bnac-fulfillment.md)
 - [Semantic Connector](cloud-semantic-connector.md)
 - [VDI 2770 Connector](cloud-vdi2770-connector.md)
 - [DCC Connector](cloud-dcc-connector.md) (experimental)
