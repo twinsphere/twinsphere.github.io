@@ -116,10 +116,43 @@ security attributes. Unlike Shells and Submodels, file security attributes are d
 The ABAC system uses **strict exact matching** for resource attributes:
 
 - A policy matches a resource **only if** the policy and resource have the **exact same attribute keys**
-- All attribute values must match (policy wildcards `*` match any value)
+- All attribute values must match (policy wildcards `*` match any value, for lists see [Multiple Values](#multiple-values))
 - Partial matches are **not allowed** - a policy with 2 attributes will never match a resource with 1 or 3 attributes
 
 **This design ensures predictable access control behavior and prevents accidental access grants.**
+
+### Multiple Values
+
+A security attribute can list several values, separated by commas. Use this for a resource that
+several customers, sites or teams may see, instead of a separate value and policy for every combination:
+
+```json
+{
+  "name": "twinsphere.io/security-attribute/customer",
+  "value": "customer-a,customer-b"
+}
+```
+
+- Spaces around a value are ignored and repeated values count once, so `customer-a, customer-b,customer-a`
+  is the same as `customer-a,customer-b`. The order does not matter. The label itself is kept as written.
+- Values are case sensitive: `customer-a` and `Customer-A` are different values.
+- An empty entry, such as `customer-a,,customer-b` or `customer-a,`, is rejected with `400 Bad Request`.
+- A policy value can list several values as well. `*` stands on its own and cannot be part of a list.
+- This applies to the security attributes of shells, submodels and [files](#files) alike. A
+  [file filter query](cloud-file-filter-queries.md) for one value finds the files whose label lists it.
+
+How the values of a policy and a resource have to match depends on the action:
+
+| Action | Matches when | Policy `customer-a` on resource `customer-a,customer-b` |
+|--------|--------------|----------------------------------------------------------|
+| `READ` | the policy and the resource have **at least one value in common** | matches |
+| `WRITE`, `DELETE` | the policy and the resource have **the same values** | does not match |
+
+`WRITE` and `DELETE` therefore need a policy with all values of the resource, for example
+`customer-a,customer-b`. A caller who may change the resources of one customer cannot change a resource
+that other customers can see.
+
+Strict matching still applies to the attribute keys: a policy matches only resources with exactly its keys.
 
 ### Special Behaviors with ABAC
 
