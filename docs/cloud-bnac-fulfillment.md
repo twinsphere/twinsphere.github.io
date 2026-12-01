@@ -346,7 +346,8 @@ error has a `code` and a `message`:
 ]
 ```
 
-A list can hold several errors, the most recent one last. A failed sync, finalization or delivery replaces its own previous error and leaves the others.
+A list can hold several errors, the most recent one last. A failed sync, finalization or delivery replaces its own
+previous error and leaves the others.
 
 <!-- markdownlint-disable line-length -->
 
