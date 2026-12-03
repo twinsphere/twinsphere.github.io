@@ -1,12 +1,17 @@
 # Proprietary Features
 
-In addition to the IDTA AAS API Specification, twinsphere offers supplementary proprietary features:
+In addition to the IDTA AAS API Specification, twinsphere offers supplementary proprietary features.
 
-- [Import of AASX packages](cloud-documentation.md#import)
+Extensions the [Twin API](cloud-documentation.md#api-base-and-documents) offers on top of the IDTA operations:
+
 - [Enhanced GET /shells](cloud-documentation.md#enhanced-get-shells)
 - [Enhanced GET /submodels](cloud-documentation.md#enhanced-get-submodels)
 - [Implicit Discovery](cloud-documentation.md#implicit-discovery)
 - [Implicit AAS & Submodel Registry](cloud-documentation.md#implicit-shell-registry)
+
+Features of the [Sphere API](cloud-documentation.md#api-base-and-documents), which are not part of the IDTA API:
+
+- [Import of AASX packages](cloud-documentation.md#import)
 - [Events](cloud-events.md)
 - [Search](cloud-search.md)
 - [Push Service](cloud-push-service.md)
