@@ -6,6 +6,100 @@ The twinsphere Cloud Platform follows the semantic versioning format in the form
 
 ---
 
+## Cloud 1.34
+
+*Released on DD-MMM-yyyy*.
+
+**Breaking changes:**
+
+- **[API]** The serialization modifiers take effect as IDTA defines them: `level=core` returns only the direct
+    children of the requested submodel or element, without their own children, and `extent=withBlobValue` is
+    case-insensitive. An unknown `level` or `extent` answers `400` instead of being ignored. See
+    [Serialization Modifiers](cloud-documentation.md#serialization-modifiers)
+- **[API]** `GET /serialization` includes the concept descriptions by default (`includeConceptDescriptions=true`),
+    and answers `Accept: application/aas+zip` and `application/asset-administration-shell-package+xml` with an AASX
+    package instead of XML
+
+**What's new:**
+
+- **[API]** **Twin API** - the tenant serves the AAS API, the Twin API, under
+    `https://{twinsphereTenantURL}/`**`twin`**`/api/v3`, next to the proprietary Sphere API under
+    `https://{twinsphereTenantURL}/sphere/api/v1`. The AASX import and the search move into the Sphere API. Each API
+    has its own OpenAPI document under its base and its own Swagger UI. See
+    [API Base and Documents](cloud-documentation.md#api-base-and-documents)
+- **[API]** **Documents for client generators** - both APIs offer a second OpenAPI document that OpenAPI Generator
+    (C#, Java, Go) and oapi-codegen turn into a working client. See [Client Generation](cloud-client-generation.md)
+- **[API]** **Superpaths** - submodels and their elements can be read and written through the shell that references
+    them (`/shells/{aasIdentifier}/submodels/{submodelIdentifier}/…`), and the submodel descriptors of a shell
+    descriptor through the shell registry (`/shell-descriptors/{aasIdentifier}/submodel-descriptors`). The repository
+    declares the IDTA profiles AAS Repository Full and Read. See
+    [Submodels Through the Shell](cloud-documentation.md#submodels-through-the-shell)
+- **[API]** `GET /description` lists the IDTA profiles the Twin API and each registry or discovery instance support,
+    and links their OpenAPI document and Swagger UI. See [IDTA Profiles](cloud-documentation.md#idta-profiles)
+- **[API]** New reads: `GET /shells/{aasIdentifier}/$reference`, `GET /submodels/{submodelIdentifier}/$reference`, and
+    `$metadata`, `$reference`, `$value` and `$path` for all submodels (`GET /submodels/$metadata`, …)
+- **[API]** **Documented differences from IDTA** - where the Twin API knowingly answers differently from the IDTA
+    specification or offers more, the OpenAPI document says so and why, in `x-twinsphere-deviation` and
+    `x-twinsphere-extension`. The Swagger UI shows them, groups the operations by IDTA API and offers a view per IDTA
+    service specification. See [Deviations and Extensions](cloud-documentation.md#deviations-and-extensions)
+
+**Important changes:**
+
+- **[Deprecation]** **[API]** **Previous paths and URLs** - the Twin API moved under `/twin`, and the AASX import and
+    the search moved into the Sphere API (see [API Base and Documents](cloud-documentation.md#api-base-and-documents)).
+    The previous paths and URLs below still work, but **only for a limited time** — please switch to the new ones now.
+    We will announce in time when they are removed.
+
+    | Previous                                                     | New                           |
+    |--------------------------------------------------------------|-------------------------------|
+    | Twin API without `/twin`, for example `/api/v3/shells`       | `/twin/api/v3/shells`         |
+    | `/api/v3/files` (also `v3.0`, `v3.1`; deprecated since 1.21) | `/sphere/api/v1/files`        |
+    | `/api/v3/sphere/import` (also `v3.0`, `v3.1`)                | `/sphere/api/v1/import`       |
+    | `/api/v3/sphere/search` (also `v3.0`, `v3.1`)                | `/sphere/api/v1/search`       |
+    | `/swagger/v3/swagger.json`                                   | `/twin/api/v3/openapi.json`   |
+    | `/sphere/swagger/v1/swagger.json`                            | `/sphere/api/v1/openapi.json` |
+    | `/swagger/index.html` (redirects)                            | `/twin/swagger/index.html`    |
+
+    The file repository, the AASX import and the search are no longer part of the Twin API document. Responses to
+    requests on the previous Twin paths already link to `/twin`, for example in `Location` headers and the `href` of
+    derived descriptors
+- **[API]** The Operation invocation, every PATCH of a submodel or submodel element, also through a shell, and the
+    queries of concept descriptions and descriptors answer `501 Not Implemented` instead of `404` or `405`, so that
+    the Twin API offers every operation of the IDTA profiles it declares. IDTA lets a server answer `501` for an
+    operation it does not support yet
+- **[API]** Stricter input validation, answered with `400`: an empty filter (`semanticId`, `assetType`, `assetIds`)
+    instead of returning everything, an `assetType` that is not base64url-encoded, an overlong `semanticId` or
+    `assetType`, a JSON body with a duplicate property, the `$value` or `$metadata` of a Capability or Operation, and
+    the bulk status or result of an unknown instance
+- **[API]** `GET …/submodel-elements/$value` answers each element as an object keyed by its idShort, for example
+    `{"result":[{"Temperature":"21.5"},…]}`, instead of a list of values without idShorts. Elements without a value
+    are left out. IDTA describes the page as a single object; the array is a documented deviation, see
+    [Serialization Modifiers](cloud-documentation.md#serialization-modifiers)
+- **[API]** `$path` now answers as IDTA specifies: the path of an element starts with the element itself, for example
+    `["Docs","Docs.Title"]` instead of `["Title"]`. `$path` of an element that cannot have children answers `400`
+- **[API]** `$reference` now answers as IDTA specifies: the first key of an element reference holds the submodel's id
+    instead of its idShort, and `GET /shells/$reference` answers model references (`ModelReference`) instead of
+    external references
+- **[API]** `$metadata` now answers as IDTA specifies: the metadata of an element leaves out `entityType`, `first`,
+    `second`, `annotations` and `contentType`
+- **[API]** The bulk operations of the registries now answer as IDTA specifies: `GET …/bulk/status/{handleId}`
+    answers a finished operation with `302` to `…/bulk/result/{handleId}` instead of `200` with the outcome. The result
+    answers `204` on success and `400` with the messages on failure. An accepted bulk request carries the status URL in
+    its `Location` header
+
+**Fixes:**
+
+- **[API]** An element posted into a collection or list without a value is kept
+- **[API]** The `Location` of a created concept description and submodel reference points to the created resource
+- **[API]** `$reference` of a relationship element answers instead of failing with `500`
+- **[API]** An idShortPath whose element has a child of the same idShort, for example `Docs.Docs`, resolves to the
+    child
+- **[API]** A request body without a supported content type answers `415` instead of `500`
+- **[API]** **[SphereAPI]** A form upload, for example an import, with a field named with an open bracket no longer
+    fails with `500`
+
+---
+
 ## Cloud 1.33
 
 *Released on 01-Dec-2026*.
