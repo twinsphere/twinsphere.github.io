@@ -120,12 +120,17 @@ The following examples read a submodel and print its properties. Identifiers in 
 padding, as the AAS specification defines. A submodel element is a choice over the concrete element types, so each
 client wraps it in a type that holds the concrete element.
 
+The paths of the Twin document start at `/api/v3`, or at `/{instance}/api/v3` for a registry or discovery instance,
+whose name is a parameter of these operations. They lie below the server `/twin` the document names, so a Twin
+client takes `https://{twinsphereTenantURL}/twin` as its base URL. The paths of the Sphere document already start with
+`/sphere/api/v1`, so a Sphere client takes `https://{twinsphereTenantURL}`.
+
 ### C\#
 
 ```csharp
 var http = new HttpClient();
 http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
-var submodels = new SubmodelRepositoryAPIApi(http, "https://{twinsphereTenantURL}");
+var submodels = new SubmodelRepositoryAPIApi(http, "https://{twinsphereTenantURL}/twin");
 
 Submodel submodel = await submodels.GetSubmodelByIdAsync(Base64Url("urn:example:submodel"));
 foreach (var element in submodel.SubmodelElements)
@@ -147,7 +152,7 @@ one of them with its full name.
 
 ```java
 ApiClient client = new ApiClient();
-client.setBasePath("https://{twinsphereTenantURL}");
+client.setBasePath("https://{twinsphereTenantURL}/twin");
 client.addDefaultHeader("Authorization", "Bearer " + token);
 SubmodelRepositoryApiApi submodels = new SubmodelRepositoryApiApi(client);
 
@@ -164,7 +169,7 @@ for (SubmodelElementChoice element : submodel.getSubmodelElements()) {
 ### Go
 
 ```go
-client, err := twinsphere.NewClientWithResponses("https://{twinsphereTenantURL}",
+client, err := twinsphere.NewClientWithResponses("https://{twinsphereTenantURL}/twin",
     twinsphere.WithRequestEditorFn(func(ctx context.Context, req *http.Request) error {
         req.Header.Set("Authorization", "Bearer "+token)
         return nil
