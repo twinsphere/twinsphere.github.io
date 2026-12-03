@@ -51,6 +51,9 @@ These are enforced on every request and cannot be raised.
 | Submodel size | 10 MiB | The serialized size of a single submodel |
 | Secrets per service account | 10 | Client secrets on one service account |
 | Members per user group | 200 | Members in a single user group |
+| Attributes per principal | 20 | [Attributes](cloud-abac.md#principal-attributes-and-policy-variables) of one user, user group or service account |
+| Values per attribute | 100 | Values of one attribute of a principal |
+| Attribute name and value length | 128 characters | Each name and each value of a principal's attribute |
 
 !!! note "Submodel size and existing data"
     The submodel size limit is checked on create and on update. A submodel created before the limit

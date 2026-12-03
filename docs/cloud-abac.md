@@ -116,10 +116,100 @@ security attributes. Unlike Shells and Submodels, file security attributes are d
 The ABAC system uses **strict exact matching** for resource attributes:
 
 - A policy matches a resource **only if** the policy and resource have the **exact same attribute keys**
-- All attribute values must match (policy wildcards `*` match any value)
+- All attribute values must match (policy wildcards `*` match any value, for lists see [Multiple Values](#multiple-values))
 - Partial matches are **not allowed** - a policy with 2 attributes will never match a resource with 1 or 3 attributes
 
 **This design ensures predictable access control behavior and prevents accidental access grants.**
+
+### Multiple Values
+
+A security attribute can list several values, separated by commas. Use this for a resource that
+several customers, sites or teams may see, instead of a separate value and policy for every combination:
+
+```json
+{
+  "name": "twinsphere.io/security-attribute/customer",
+  "value": "customer-a,customer-b"
+}
+```
+
+- Spaces around a value are ignored and repeated values count once, so `customer-a, customer-b,customer-a`
+  is the same as `customer-a,customer-b`. The order does not matter. The label itself is kept as written.
+- Values are case sensitive: `customer-a` and `Customer-A` are different values.
+- An empty entry, such as `customer-a,,customer-b` or `customer-a,`, is rejected with `400 Bad Request`.
+- A policy value can list several values as well. `*` stands on its own and cannot be part of a list.
+- This applies to the security attributes of shells, submodels and [files](#files) alike. A
+  [file filter query](cloud-file-filter-queries.md) for one value finds the files whose label lists it.
+
+How the values of a policy and a resource have to match depends on the action:
+
+| Action | Matches when | Policy `customer-a` on resource `customer-a,customer-b` |
+|--------|--------------|----------------------------------------------------------|
+| `READ` | the policy and the resource have **at least one value in common** | matches |
+| `WRITE`, `DELETE` | the policy and the resource have **the same values** | does not match |
+
+`WRITE` and `DELETE` therefore need a policy with all values of the resource, for example
+`customer-a,customer-b`. A caller who may change the resources of one customer cannot change a resource
+that other customers can see.
+
+Strict matching still applies to the attribute keys: a policy matches only resources with exactly its keys.
+
+### Principal Attributes and Policy Variables
+
+A policy value can be a variable that stands for the values of the caller, so that one policy serves all
+customers instead of one policy per customer:
+
+| Variable | Stands for |
+|----------|------------|
+| `${principal.id}` | the caller's principal id, e.g. `alice@example.com` |
+| `${principal.<name>}` | the values of the caller's attribute `<name>`, e.g. `${principal.customer}` |
+
+**Principal attributes** are set in Organization Management by an **organization owner**, on users, user groups
+and service accounts (the **Attributes** button of a group or service account, or **Edit attributes** in the
+list of users). Tenant administrators can read them, but not change them. Attributes belong to the organization,
+so they apply in every tenant of it. Changes take effect within a minute and are recorded in the activity log.
+
+- An attribute has a name of lowercase letters, digits and dashes, starting with a letter. `id` is reserved
+  for `${principal.id}`.
+- It has one or more values. A value must not contain a comma or be `*`, and is case sensitive like the labels.
+- A user or service account also has the attributes of the user groups it belongs to, in that organization: a
+  user in the groups `customer = customer-a` and `customer = customer-b` has `customer = customer-a,customer-b`.
+  Adding a user to a group or removing it therefore changes what the user may access.
+- The number of attributes and values is limited, see [Fixed limits](quotas-and-limits.md#fixed-limits).
+
+For example, four shells are shared among three customers, and each customer has a user group with the attribute
+`customer` set to its name:
+
+| Shell | Label `customer` | Readable by members of the groups |
+|-------|------------------|-----------------------------------|
+| A | `customer-a` | customer-a |
+| B | `customer-a,customer-b` | customer-a, customer-b |
+| C | `customer-b,customer-c` | customer-b, customer-c |
+| D | `customer-a,customer-b,customer-c` | customer-a, customer-b, customer-c |
+
+One policy grants this, and a new customer needs no new policy, only a group with its attribute:
+
+```json
+{
+  "name": "customers",
+  "principals": ["*"],
+  "actions": ["READ"],
+  "resources": { "twinsphere.io/security-attribute/customer": "${principal.customer}" }
+}
+```
+
+The values of a variable match like any other values: `READ` needs one value in common, `WRITE` and `DELETE`
+need the resource to carry exactly the caller's values. With a `WRITE` policy on `${principal.customer}`, a
+member of the group customer-a can change shell A. A user in the groups customer-a and customer-b has both
+values and can change shell B, but no longer shell A.
+
+`${principal.id}` grants each principal the resources labelled with its own id, for example
+`"twinsphere.io/security-attribute/owner": "${principal.id}"` on a resource with the label
+`owner = alice@example.com`. A user's id is the e-mail address in lowercase, a service account's id is its id.
+
+A variable stands alone as the value, it cannot be part of a list. A caller who has no value for it, such as a
+principal without the attribute or an anonymous caller, is never granted access by the policy, also when the name
+of the attribute is misspelled. A policy for `$ANONYMOUS` cannot use variables.
 
 ### Special Behaviors with ABAC
 
@@ -353,3 +443,6 @@ Once all resources have been migrated to include the new attribute, remove the o
 | Check Access by Principal | `GET` | `/sphere/api/v1/security/check?principal={principal}` | Returns all resource attribute combinations and RBAC roles for a given principal |
 | Check My Access | `GET` | `/sphere/api/v1/security/check/me` | Returns all resource attribute combinations and RBAC roles for the currently authenticated user |
 <!-- markdownlint-enable line-length -->
+
+A policy with a variable is reported with the principal's values in place of the variable, and not at all when the
+principal has no value for it.

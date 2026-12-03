@@ -54,7 +54,8 @@ default values (as these are treated as omitted). All provided filter parameters
   matched case-insensitively, because both the stored and the requested attributes are converted to lower case
   (see [Usage of File API](cloud-documentation.md#usage-of-file-api)). [Security attributes](cloud-abac.md#files) are
   the exception: they are matched exactly as written, only their `twinsphere.io/security-attribute/` prefix is
-  case-insensitive
+  case-insensitive. A security attribute that lists [several values](cloud-abac.md#multiple-values) is found by any
+  of them
 
 ## Regex Support
 
