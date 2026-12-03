@@ -13,8 +13,8 @@ on each parameter and return value.
 
 <!-- markdownlint-disable line-length -->
 
-| Operation | Method | Endpoint | Description |
-|-----------|--------|----------|-------------|
+| Operation      | Method | Endpoint                           | Description                                                                     |
+|----------------|--------|------------------------------------|---------------------------------------------------------------------------------|
 | Upload package | `POST` | `/sphere/api/v1/vdi2770-connector` | Create or replace a Handover Documentation 2.0 submodel from a VDI 2770 package |
 
 <!-- markdownlint-enable line-length -->
@@ -25,13 +25,13 @@ The request is sent as `multipart/form-data` with the following fields:
 
 <!-- markdownlint-disable line-length -->
 
-| Field | Required | Description |
-|-------|----------|-------------|
-| `submodelId` | yes | Identifier of the submodel to create or replace |
-| `aasIdentifier` | no | Identifier of an existing asset administration shell the submodel is linked to. Omit it to create the submodel without a link |
-| `strict` | no | Set to `true` to report findings the VDI 2770 standard tolerates. Defaults to `false` |
-| `allowMissingClassificationTranslations` | no | Set to `true` to accept missing class name translations, see [Missing classification translations](#missing-classification-translations). Defaults to `false` |
-| `file` | yes | The VDI 2770 package |
+| Field                                    | Required | Description                                                                                                                                                   |
+|------------------------------------------|----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `submodelId`                             | yes      | Identifier of the submodel to create or replace                                                                                                               |
+| `aasIdentifier`                          | no       | Identifier of an existing asset administration shell the submodel is linked to. Omit it to create the submodel without a link                                 |
+| `strict`                                 | no       | Set to `true` to report findings the VDI 2770 standard tolerates. Defaults to `false`                                                                         |
+| `allowMissingClassificationTranslations` | no       | Set to `true` to accept missing class name translations, see [Missing classification translations](#missing-classification-translations). Defaults to `false` |
+| `file`                                   | yes      | The VDI 2770 package                                                                                                                                          |
 
 <!-- markdownlint-enable line-length -->
 
@@ -138,16 +138,16 @@ and its documents stored, so the rejection arrives at the end of the upload.
 
 <!-- markdownlint-disable line-length -->
 
-| Status | Meaning |
-|--------|---------|
-| `200 OK` | The package was imported; the body contains the created or replaced submodel |
-| `400 Bad Request` | The request is malformed, the package exceeds 1 GiB or does not meet the checks it was run against, or the given shell does not exist |
-| `401 Unauthorized` | The request is not authenticated |
-| `403 Forbidden` | You are not allowed to write the submodel, or the shell given in `aasIdentifier` |
-| `409 Conflict` | A resource that is created or updated was modified by another process in the meantime |
-| `413 Content Too Large` | The submodel produced from the package exceeds the submodel size limit |
-| `422 Unprocessable Content` | A quota of your tenant is exhausted |
-| `503 Service Unavailable` | Too many uploads are in progress; retry after the number of seconds in the `Retry-After` header |
+| Status                      | Meaning                                                                                                                               |
+|-----------------------------|---------------------------------------------------------------------------------------------------------------------------------------|
+| `200 OK`                    | The package was imported; the body contains the created or replaced submodel                                                          |
+| `400 Bad Request`           | The request is malformed, the package exceeds 1 GiB or does not meet the checks it was run against, or the given shell does not exist |
+| `401 Unauthorized`          | The request is not authenticated                                                                                                      |
+| `403 Forbidden`             | You are not allowed to write the submodel, or the shell given in `aasIdentifier`                                                      |
+| `409 Conflict`              | A resource that is created or updated was modified by another process in the meantime                                                 |
+| `413 Content Too Large`     | The submodel produced from the package exceeds the submodel size limit                                                                |
+| `422 Unprocessable Content` | A quota of your tenant is exhausted                                                                                                   |
+| `503 Service Unavailable`   | Too many uploads are in progress; retry after the number of seconds in the `Retry-After` header                                       |
 
 <!-- markdownlint-enable line-length -->
 

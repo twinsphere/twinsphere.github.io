@@ -1,8 +1,8 @@
 # API Documentation
 
-This documentation complements the [swagger documentation of our
-API](https://conplement.cloud.twinsphere.io/twin/swagger/index.html) and contains addition information and background to
-the endpoints.
+This documentation complements the [Swagger UI of our
+API](https://conplement.cloud.twinsphere.io/twin/swagger/index.html) and contains additional information and
+background to the endpoints.
 
 ## API Versioning
 
@@ -13,9 +13,17 @@ latest supported minor version.
 ## API Base and Documents
 
 The Twin API (the AAS repository, registry, discovery and query endpoints) is served under the base
-`https://{tenant_url}/twin/api/v3`, a registry or discovery instance under `https://{tenant_url}/twin/{instance}/api/v3`.
-Requests without `/twin` are served alike, and the links in their responses, for example `Location` headers, point to
-`/twin`. The proprietary Sphere API is served under `https://{tenant_url}/sphere/api/v1`.
+`https://{twinsphereTenantURL}/twin/api/v3`, a registry or discovery instance under
+`https://{twinsphereTenantURL}/twin/{instance}/api/v3`.
+The proprietary Sphere API is served under `https://{twinsphereTenantURL}/sphere/api/v1`. It holds the twinsphere
+features that are not part of the IDTA API, for example the [file repository](#file-repository), the
+[AASX import](#import) and the [search](cloud-search.md). [Proprietary Features](cloud-proprietary-features.md) lists
+them all, together with the extensions the Twin API offers beyond IDTA, such as the implicit registries.
+
+Paths that start with `/twin` or `/sphere` are relative to the tenant URL. All other paths in this documentation
+are relative to the base their section describes, for example `GET /shells` stands for
+`GET https://{twinsphereTenantURL}/twin/api/v3/shells`, and `GET /bulk/status/{handleId}` of a standard registry for
+`GET https://{twinsphereTenantURL}/twin/{instance}/api/v3/bulk/status/{handleId}`.
 
 Each API has an OpenAPI document next to its base, and a second one for code generators (see
 [Client Generation](cloud-client-generation.md)):
@@ -28,12 +36,49 @@ Each API has an OpenAPI document next to its base, and a second one for code gen
 The Twin document describes the repository base and the instance bases and names `/twin` as its server.
 `GET /twin/api/v3/description` and the description of each instance point to it with `Link` headers
 ([RFC 8631](https://www.rfc-editor.org/rfc/rfc8631)): `rel="service-desc"` for the document, `rel="service-doc"` for
-the Swagger UI. The documents also answer at Swagger's default URLs (`/swagger/v3/swagger.json`,
-`/sphere/swagger/v1/swagger.json` and their `-codegen` forms).
+the Swagger UI.
 
-The file repository, the AASX import and the search belong to the Sphere API (`/sphere/api/v1/files`,
-`/sphere/api/v1/import`, `/sphere/api/v1/search`). They also answer under `/api/v3/files`, `/api/v3/sphere/import` and
-`/api/v3/sphere/search`.
+## IDTA Profiles
+
+The Twin API implements the service profiles (SSP) of the IDTA specification
+[Part 2 (v3.1.3)](https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.1.3/http-rest-api/service-specifications-and-profiles.html).
+`GET /twin/api/v3/description` lists the profiles of the repository base, and
+`GET /twin/{instance}/api/v3/description` those of a registry or discovery instance.
+
+The profiles of the repository base, with their SSP numbers in parentheses (for example, Read (002) is SSP-002):
+
+| Service                        | Profiles                                                                 |
+|--------------------------------|--------------------------------------------------------------------------|
+| AAS Repository                 | Full (001), Read (002), Query (003)                                      |
+| Submodel Repository            | Full (001), Read (002), Template (003), Template Read (004), Query (005) |
+| Concept Description Repository | Full (001), Query (002)                                                  |
+| AAS Registry (implicit)        | Read (002), Query (004), Minimal Read (005)                              |
+| Submodel Registry (implicit)   | Read (002), Query (004)                                                  |
+| Discovery (implicit)           | Read (002)                                                               |
+
+The profiles of an instance base:
+
+| Service           | Profiles                                                            |
+|-------------------|---------------------------------------------------------------------|
+| AAS Registry      | Full (001), Read (002), Bulk (003), Query (004), Minimal Read (005) |
+| Submodel Registry | Full (001), Read (002), Bulk (003), Query (004)                     |
+| Discovery         | Full (001), Read (002)                                              |
+
+The Twin API serves every operation of the profiles it declares. The few operations twinsphere does not support yet
+answer `501 Not Implemented`, as the IDTA specification allows:
+
+- the invocation of an Operation (`…/invoke`, `…/invoke-async`, `…/operation-status/…`, `…/operation-results/…`)
+- the `PATCH` operations, also through a shell: `PATCH /submodels/{submodelIdentifier}` and
+  `PATCH …/submodel-elements/{idShortPath}`, each also with `/$metadata` and `/$value`
+- the queries of concept descriptions and descriptors (`POST /query/concept-descriptions`,
+  `/query/shell-descriptors`, `/query/submodel-descriptors`)
+
+### Deviations and Extensions
+
+Where the Twin API knowingly answers differently from the IDTA specification, its OpenAPI document marks the operation,
+response or parameter with `x-twinsphere-deviation` and gives the reason. What it offers in addition to IDTA, for example
+the `assetKind` filter of `GET /shells`, is marked with `x-twinsphere-extension`. The Swagger UI shows both below the
+operation.
 
 ---
 
@@ -53,19 +98,19 @@ distributed scenarios you need to use a standard discovery.
 The endpoints of our implicit discovery feature match IDTA's read service profile SSP-002 of the Discovery Service
 Specification and are located at the top level of our api path:
 
-> https://*{twinsphereTenantURL}*/api/*{api_version}*/lookup/shellsByAssetLink
+> https://*{twinsphereTenantURL}*/twin/api/*{api_version}*/lookup/shellsByAssetLink
 
 Access follows your [ABAC](cloud-abac.md) policies: a caller only finds the shells they may read.
 
 ### Standard ("Explicit") Discovery
 
 Of course twinsphere also offers the official discovery service as specified. It is even possible to have multiple
-instances of discoveries with different sets of shell descriptors within one tenants.
+instances of discoveries with different sets of shell descriptors within one tenant.
 
 All endpoints of our discovery feature match IDTA's full service profile SSP-001 of the Discovery Service Specification
 and are separated under a freely definable instance name:
 
-> https://*{twinsphereTenantURL}*/***{instanceName}***/api/*{api_version}*/lookup/shellsByAssetLink
+> https://*{twinsphereTenantURL}*/twin/***{instance}***/api/*{api_version}*/lookup/shellsByAssetLink
 
 In order to obtain a new discovery instance please contact our [support team](contact.md).
 
@@ -99,21 +144,28 @@ advantage of this approach lies in simple client-centered use cases, where clien
 procedure (Discovery => Registry => Shell => Submodel) without you having to deal with shell registrations.
 
 The endpoints of our Implicit Shell Registry feature correspond to the IDTA read service profile SSP-002 of the
-Discovery Service Specification and are located at the top level of our api path:
+Asset Administration Shell Registry Service Specification and are located at the top level of our api path:
 
-> https://*{twinsphereTenantURL}*/api/*{api_version}*/shell-descriptors
+> https://*{twinsphereTenantURL}*/twin/api/*{api_version}*/shell-descriptors
+
+The submodel descriptors of a shell descriptor can also be read on their own (IDTA: superpaths), under
+`/shell-descriptors/{aasIdentifier}/submodel-descriptors` and `…/submodel-descriptors/{submodelIdentifier}`.
 
 Access follows your [ABAC](cloud-abac.md) policies: a caller only finds the shells they may read.
 
 ### Standard ("Explicit") Shell Registry
 
 Of course twinsphere also offers the official Asset Administration Shell Registry service as specified. It is even
-possible to have multiple instances of registries with different sets of shell descriptors within one tenants.
+possible to have multiple instances of registries with different sets of shell descriptors within one tenant.
 
-All endpoints of our registry feature correspond to the IDTA full service profile SSP-001 of the Asset Administration
-Shell Registry Service Specification and are separated under a freely definable instance name:
+All endpoints of our registry feature correspond to the IDTA full service profile SSP-001 and the bulk profile SSP-003
+of the Asset Administration Shell Registry Service Specification and are separated under a freely definable instance
+name:
 
-> https://*{twinsphereTenantURL}*/***{instanceName}***/api/*{api_version}*/shell-descriptors
+> https://*{twinsphereTenantURL}*/twin/***{instance}***/api/*{api_version}*/shell-descriptors
+
+The submodel descriptors of a shell descriptor can be read and written on their own (IDTA: superpaths), under
+`/shell-descriptors/{aasIdentifier}/submodel-descriptors` and `…/submodel-descriptors/{submodelIdentifier}`.
 
 In order to obtain such a new registry instance please contact our [support team](contact.md).
 
@@ -127,13 +179,13 @@ We have introduced a **proprietary comfort feature** that allows submodel descri
 addition to an existing "standard" submodel registry. Our Implicit Submodel Registry works directly on the tenant's
 existing submodel repository data and creates basic submodel descriptors on-the-fly when called.
 
-For the advantage and limitations of this feature are analog to those of our Implicit Shell Registry. Please refer
+The advantages and limitations of this feature are analogous to those of our Implicit Shell Registry. Please refer
 there.
 
 The endpoints of our Implicit Submodel Registry feature correspond to the IDTA read service profile SSP-002 of the
-Discovery Service Specification and are located at the top level of our api path:
+Submodel Registry Service Specification and are located at the top level of our api path:
 
-> https://*{twinsphereTenantURL}*/api/*{api_version}*/submodel-descriptors
+> https://*{twinsphereTenantURL}*/twin/api/*{api_version}*/submodel-descriptors
 
 Access follows your [ABAC](cloud-abac.md) policies: a caller only finds the submodels they may read.
 
@@ -146,12 +198,23 @@ All endpoints correspond to the IDTA full service profile SSP-001 and the bulk p
 Service Specification. They are located under the same instance name as your
 [Standard Shell Registry](#standard-explicit-shell-registry):
 
-> https://*{twinsphereTenantURL}*/***{instanceName}***/api/*{api_version}*/submodel-descriptors
+> https://*{twinsphereTenantURL}*/twin/***{instance}***/api/*{api_version}*/submodel-descriptors
 
 The submodel registry is independent of the shell registry: submodel descriptors are not copied into or from the
 `submodelDescriptors` of a shell descriptor.
 
 In order to obtain a new registry instance please contact our [support team](contact.md).
+
+### Bulk Operations
+
+Both standard registries create, replace and delete many descriptors in one request under
+`/bulk/shell-descriptors` and `/bulk/submodel-descriptors` of their instance. As IDTA specifies, the request is
+answered with `202 Accepted` and a `handleId`, and its `Location` header points to the status of the operation:
+
+1. `GET /bulk/status/{handleId}` answers `200` with a `Retry-After` header while the operation runs, and `302` to
+   its result once it is finished.
+2. `GET /bulk/result/{handleId}` answers `204` when the operation succeeded, and `400` with the messages when it
+   failed.
 
 ---
 
@@ -169,6 +232,30 @@ You can utilize this parameter within your existing /shells calls to filter base
 isn't provided, all shells, regardless of their asset kind, will be returned.
 
 Due to its optional nature, the parameter is a non-breaking extension of the standard.
+
+### Submodels Through the Shell
+
+The submodels of a shell can be read and written through the shell that references them (IDTA: superpaths), under
+`/shells/{aasIdentifier}/submodels/{submodelIdentifier}`, with every operation below it that
+[the submodel repository](#submodel-repository) offers; `PATCH` answers `501` there as well (see
+[IDTA Profiles](#idta-profiles)). A request for a submodel the shell does not reference answers `404`, except for
+`PUT`, see below.
+
+- `PUT /shells/{aasIdentifier}/submodels/{submodelIdentifier}` updates a referenced submodel (`204`) and creates a
+  missing one together with the reference (`201`). An existing submodel the shell does not reference answers `409`.
+- `DELETE /shells/{aasIdentifier}/submodels/{submodelIdentifier}` deletes the submodel together with the reference.
+  A submodel another shell references as well answers `409`, and a reference whose submodel is gone answers `404`;
+  both leave everything as it was.
+
+[ABAC](cloud-abac.md) checks the shell as well as the submodel: reading needs read access to both, a write needs
+read access to the shell and write access to the submodel (delete access to delete it), and a request that adds or
+removes a reference needs write access to the shell as well. The roles `organization-owner`,
+`tenant-administrator`, `tenant-global-writer` and `tenant-global-reader` have read access to every shell regardless of
+the ABAC policies.
+
+In addition to IDTA, `GET /shells/{aasIdentifier}/submodels` returns the submodels of a shell as a paged list
+(`limit`, `cursor`), instead of reading its `submodel-refs` and then each submodel. The list holds the submodels the
+caller may read, from the first 100 submodel references of the shell.
 
 ---
 
@@ -191,7 +278,19 @@ Due to its optional nature, the parameter is a non-breaking extension of the sta
 
 ## Concept Description Repository
 
-Available and works :) Nothing special beyond the defined standard to document here.
+The repository implements the IDTA profile Full. Unlike IDTA, `GET /concept-descriptions/{cdIdentifier}` returns a
+page whose `result` holds the concept description, kept for compatibility with existing clients:
+
+```json
+{
+  "paging_metadata": { "cursor": "" },
+  "result": [
+    { "id": "https://company.com/ids/cd/manufacturer-name", "modelType": "ConceptDescription" }
+  ]
+}
+```
+
+The OpenAPI document records this as a deviation. `POST /query/concept-descriptions` answers `501 Not Implemented`.
 
 ---
 
@@ -218,7 +317,8 @@ This tfp cannot be generated by the client. It is created by twinsphere when upl
 
 ### Usage of File API
 
-twinsphere's file repository is accessible via the "files" endpoints at `https://{tenant_url}/sphere/api/v1/files…`
+twinsphere's file repository is accessible via the "files" endpoints at
+`https://{twinsphereTenantURL}/sphere/api/v1/files…`
 
 Once a file has been uploaded to the file repository it can be referenced by shells (as thumbnail) or submodels (as
 attachment) using its corresponding tfp.
@@ -239,7 +339,7 @@ To remove a file physically from the repository, you have to use the `DELETE /fi
 there is no check for existing references, so you may create invalid reference by deleting a file.
 
 You can attach meta information to a twinsphere file at
-`https://{tenant_url}/sphere/api/v1/files/{tfp}/metadata` endpoint.
+`https://{twinsphereTenantURL}/sphere/api/v1/files/{tfp}/metadata` endpoint.
 
 ```json
 {
@@ -304,9 +404,11 @@ Implications of this adapted behavior:
 
 ## Import
 
-An AASX package can be uploaded via the import function. Currently, only one shell is supported. The import process is
-not transactional, so the shell, submodels, and files may be partially created even in the event of an error. It is
-important to note that an import always overwrites existing data.
+An AASX package is uploaded with `POST /sphere/api/v1/import`. Its shell, submodels and concept descriptions are
+created, or replace the existing ones with the same identifier. Only the first shell of the package is imported;
+further shells are ignored. Access rights and quotas are checked before anything is stored. After that, each shell,
+submodel and concept description is stored on its own, so an error during the import can leave part of the package
+behind.
 
 A package is considered valid if:
 
@@ -325,17 +427,20 @@ folder path within the package.
 
 ### /serialization
 
-The serialization endpoint returns an environment that contains specified asset administration shells, submodels and
-concept descriptions (see
-[part 2 of the AAS specification](https://industrialdigitaltwin.org/wp-content/uploads/2023/06/IDTA-01002-3-0_SpecificationAssetAdministrationShell_Part2_API_.pdf#page=43)).
+The serialization endpoint returns an environment with the requested asset administration shells and submodels and,
+unless `includeConceptDescriptions=false` is given, the concept descriptions that the submodel elements of the
+requested submodels refer to with their `semanticId` (see
+[part 2 of the AAS specification (v3.1.3)](https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.1.3/specification/interfaces.html#_serialization_interface_and_operations)).
 
 The desired return type can be specified using the "Accept" header parameter of the request. Valid return types include
 
 - *application/xml* (default),
 - *application/json*, and
-- *application/asset-administration-shell-package+json*.
+- an AASX package for *application/aas+zip*, *application/asset-administration-shell-package+xml* and
+  *application/asset-administration-shell-package+json*.
 
-Packages currently contain the environment as JSON – XML coming soon.
+Any other `Accept` value, including `*/*` or a value with parameters such as `charset`, returns XML. All three package
+types return the same package, which stores the environment as JSON in `/aasx/data.json`.
 
 <!-- markdownlint-disable code-block-style -->
 !!! note
@@ -343,26 +448,26 @@ Packages currently contain the environment as JSON – XML coming soon.
     have to go down to the `Responses` section and there, in the `200` section, choose the accept header value from the
     drop down and send the request. Now you will get your correct serialized shell.
 
-    As mentioned in [this issue on github](https://github.com/swagger-api/swagger-ui/issues/9400), this is a Swagger UI /
-    OpenApi problem and can not be fixed.
+    As mentioned in [this issue on github](https://github.com/swagger-api/swagger-ui/issues/9400), this is a Swagger UI
+    / OpenAPI problem and can not be fixed.
 
-    As mentioned in [this issue on github](https://github.com/swagger-api/swagger-ui/issues/5217), Swagger UI produces an
-    corrupt File on using the Accept Header "*application/asset-administration-shell-package+json*". Using the API direct
-    with for example Postman or CURL gives the correct File.
+    As mentioned in [this issue on github](https://github.com/swagger-api/swagger-ui/issues/5217), Swagger UI produces a
+    corrupt File on using the Accept Header "*application/asset-administration-shell-package+json*". Using the API
+    directly with for example Postman or CURL gives the correct File.
 <!-- markdownlint-enable code-block-style -->
 
 ### File Inclusion in AASX Packages
 
-When using the `application/asset-administration-shell-package+json` format, files referenced within the selected
+When requesting an AASX package, files referenced within the selected
 shells and submodels are automatically included in the package. There is no dedicated parameter to explicitly
 include or exclude files — inclusion is determined by the content of the selected AAS and submodels.
 
 #### Which files are included
 
 - **Submodel File elements** — All `File` submodel elements within the selected submodels that have a valid
-  twinsphere file path are resolved and included under `/aasx/files/` in the package.
-- **Default thumbnail** — The default thumbnail from the first selected shell's `AssetInformation` is included if
-  it has a valid twinsphere file path.
+  twinsphere file path are resolved and included under `/aasx/suppl/` in the package, and their `value` points there.
+- **Default thumbnails** — The default thumbnail of each selected shell's `AssetInformation` is included the same way
+  if it has a valid twinsphere file path.
 
 #### External links vs twinsphere file paths
 
@@ -370,7 +475,9 @@ include or exclude files — inclusion is determined by the content of the selec
   are downloaded from blob storage and packed into the AASX.
 - File elements with an **external URL** (e.g., `https://example.com/file.pdf`) are left as-is in the serialized
   environment metadata. The referenced file is not downloaded or included in the package.
-- File elements with **invalid or non-existing** twinsphere file paths are silently skipped.
+- A file that no longer exists is left out, and its File element loses its `value` and `contentType`; a default
+  thumbnail whose file no longer exists is removed.
+- A path in the twinsphere file path format that is not valid for this tenant fails the request.
 
 #### Access-restricted files (ABAC)
 
@@ -386,9 +493,21 @@ Users with a role-based (RBAC) grant bypass file-level ABAC checks and receive a
 
 ### Serialization Modifiers
 
+The modifiers work as IDTA Part 2 defines them, except for the paged `$value` lists, see Value below. Each endpoint
+below `/submodels/{submodelIdentifier}` also answers through the shell that references the submodel, under
+`/shells/{aasIdentifier}/submodels/{submodelIdentifier}/…`; there, `…/submodel-elements/$value` takes no `extent`,
+as IDTA declares. An unknown value of a modifier is answered with `400`.
+
 #### Level Modifier
 
-> *Not yet available, coming soon...*
+The `level` query parameter controls how deep the children of the requested element are returned:
+
+- `deep` (default) returns all children, at every depth.
+- `core` returns only the direct children: the `value` of a collection or list, the `statements` of an entity and the
+  `annotations` of an annotated relationship are left out of them.
+
+It applies to `GET /submodels`, `GET /submodels/{submodelIdentifier}`, the submodel element reads and their `$value`
+and `$path`. The values are case-insensitive.
 
 #### Content Modifier
 
@@ -401,7 +520,12 @@ From IDTA Spec Part 2: *"Only metadata of an element or child elements is return
 
 This is implemented for the following endpoints:
 
-- GET `/submodel/{submodelIdentifier}/$metadata`
+- `GET /submodels/$metadata`
+- `GET /submodels/{submodelIdentifier}/$metadata`
+- `GET /submodels/{submodelIdentifier}/submodel-elements/$metadata`
+- `GET /submodels/{submodelIdentifier}/submodel-elements/{idShortPath}/$metadata`
+
+A Capability or Operation has no metadata to return, so its `$metadata` is answered with `400`.
 
 Let us give you an example for this endpoint with the nameplate submodel.
 
@@ -425,21 +549,73 @@ Let us give you an example for this endpoint with the nameplate submodel.
 
 ##### Value ($value)
 
-> *Not yet available, coming soon...*
+From IDTA Spec Part 2: *"Only the raw value of the model element is returned."* The value is serialized in the
+ValueOnly format.
+
+This is implemented for the following endpoints:
+
+- `GET /submodels/{submodelIdentifier}/$value` returns an object keyed by the idShorts of the submodel's elements:
+
+    ```json
+    {
+      "ManufacturerName": [ { "de": "Muster AG" }, { "en": "Muster Inc." } ],
+      "SerialNumber": "SN-0815"
+    }
+    ```
+
+- `GET /submodels/{submodelIdentifier}/submodel-elements/{idShortPath}/$value` returns the value of the element, for
+  example `[ { "de": "Muster AG" }, { "en": "Muster Inc." } ]` for the multi-language property `ManufacturerName`
+- `GET /submodels/{submodelIdentifier}/submodel-elements/$value` returns a page whose `result` holds one object per
+  element, keyed by its idShort. Elements without a value are left out:
+
+    ```json
+    {
+      "paging_metadata": { "cursor": "" },
+      "result": [
+        { "ManufacturerName": [ { "de": "Muster AG" }, { "en": "Muster Inc." } ] },
+        { "SerialNumber": "SN-0815" }
+      ]
+    }
+    ```
+
+- `GET /submodels/$value` returns a page whose `result` holds the ValueOnly object of each submodel
+
+A Capability or Operation has no value, so its `$value` is answered with `400`.
+
+!!! note
+    For the two paged lists, IDTA describes `result` as a single object for the whole page. twinsphere returns an
+    array of objects instead, which keeps each element or submodel apart. The OpenAPI document records this as a
+    deviation.
 
 ##### Reference ($reference)
 
-This gives you the Reference object of an object or a list of reference objects on endpoints which works with many
+This gives you the Reference object of an object or a list of reference objects on endpoints which work with many
 objects. For example the shellIds of all shells in your repository.
 
 From IDTA Spec Part 2: *"Only applicable to Referables. Only the reference to the found element is returned; potential
 child elements are ignored."*
 
-Actually it is not implemented for the for the Asset Administration Shell and Submodel endpoints
+This is implemented for the following endpoints:
 
-- /shells/{aasIdentifier}/$reference
-- /shells/{aasIdentifier}/submodels/{submodelIdentifier}/$reference
-- /shells/{aasIdentifier}/submodels/{submodelIdentifier}/submodel-elements/{idShortPath}/$reference
+- `GET /shells/$reference`
+- `GET /shells/{aasIdentifier}/$reference`
+- `GET /submodels/$reference`
+- `GET /submodels/{submodelIdentifier}/$reference`
+- `GET /submodels/{submodelIdentifier}/submodel-elements/$reference`
+- `GET /submodels/{submodelIdentifier}/submodel-elements/{idShortPath}/$reference`
+
+The references are model references. The reference of an element starts with the key of its submodel, which holds the
+submodel's id, followed by one key per element on the idShort path:
+
+```json
+{
+  "type": "ModelReference",
+  "keys": [
+    { "type": "Submodel", "value": "https://company.com/ids/sm/nameplate" },
+    { "type": "Property", "value": "SerialNumber" }
+  ]
+}
+```
 
 ##### Path ($path)
 
@@ -449,7 +625,14 @@ or an Entity."*
 
 This is implemented for the following endpoints:
 
-- GET `/submodel/{submodelIdentifier}/$path`
+- `GET /submodels/$path`
+- `GET /submodels/{submodelIdentifier}/$path`
+- `GET /submodels/{submodelIdentifier}/submodel-elements/$path`
+- `GET /submodels/{submodelIdentifier}/submodel-elements/{idShortPath}/$path`
+
+The paths of an element start with the element itself, for example `["Markings", "Markings.Marking01", …]` for
+`Markings`. An element that cannot have children, anything but a collection, list, entity or annotated
+relationship, is answered with `400`.
 
 The return value for our Nameplate Submodel would be:
 
@@ -489,19 +672,22 @@ The return value for our Nameplate Submodel would be:
 Only applicable to BLOB elements.
 
 The "extent" parameter controls whether embedded data is returned in base64 format or not. By default, if the parameter
-is not provided, no embedded data is returned. The possible values are "WithBLOBValue" and "WithoutBLOBValue". The
-default is "WithoutBlobValue".
+is not provided, no embedded data is returned. The possible values are `withBlobValue` and `withoutBlobValue`
+(default), case-insensitive.
 
-There are only a few submodels that have BLOBs inside. But we can give you a generally example how the result with this
+There are only a few submodels that have BLOBs inside. But we can give you a general example of how the result with this
 modifier will look like. The name of the BLOB is "Library".
 
 Please note that this modifier is given as a query parameter on the endpoints.
 
 This is implemented for the following endpoints:
 
-- GET `/submodel/{submodelIdentifier}?extent=`
+- `GET /submodels/{submodelIdentifier}?extent=`
+- `GET /submodels/{submodelIdentifier}/submodel-elements?extent=`
+- `GET /submodels/{submodelIdentifier}/submodel-elements/{idShortPath}?extent=`
+- the `$value` of these endpoints
 
-`WithoutBLOBValue`
+`withoutBlobValue`
 
 ```json
 {
@@ -511,12 +697,12 @@ This is implemented for the following endpoints:
 }
 ```
 
-`WithBLOBValue`
+`withBlobValue`
 
 ```json
 {
     "Library": {
-        "contentType": "application/octet-stream"
+        "contentType": "application/octet-stream",
         "value": "VGhpcyBpcyBteSBibG9i"
     }
 }
@@ -534,13 +720,13 @@ combination of shell, submodel, and submodel element attributes.
 
 #### Query Submodels
 
-`POST /twin/api/v3.1/query/submodels`
+`POST /query/submodels`
 
 Returns submodels matching the query condition.
 
 #### Query Shells
 
-`POST /twin/api/v3.1/query/shells`
+`POST /query/shells`
 
 Returns asset administration shells matching the query condition.
 
@@ -555,10 +741,10 @@ Both endpoints accept the same query language syntax and support the same operat
 
 #### Query Parameters
 
-| Parameter | Type   | Required | Description                                    |
-|-----------|--------|----------|------------------------------------------------|
-| `limit`   | int    | No       | Maximum number of results per page |
-| `cursor`  | string | No       | Pagination cursor from a previous response     |
+| Parameter | Type   | Required | Description                                |
+|-----------|--------|----------|--------------------------------------------|
+| `limit`   | int    | No       | Maximum number of results per page         |
+| `cursor`  | string | No       | Pagination cursor from a previous response |
 
 ### Request Body
 
@@ -605,31 +791,31 @@ Where `<root>` is `$sm` (submodel), `$sme` (submodel element), or `$aas` (shell)
 
 #### Submodel Fields (`$sm`)
 
-| Field reference               | Description                          |
-|-------------------------------|--------------------------------------|
-| `$sm#id`                      | Submodel identifier                  |
-| `$sm#idShort`                 | Submodel short identifier            |
-| `$sm#semanticId`              | Semantic ID (shortcut for `semanticId.keys[0].value`) |
-| `$sm#semanticId.type`         | Semantic ID reference type           |
-| `$sm#semanticId.keys[N].type` | Type of the Nth semantic ID key      |
-| `$sm#semanticId.keys[N].value`| Value of the Nth semantic ID key     |
-| `$sm#semanticId.keys[].type`  | Type of any semantic ID key          |
-| `$sm#semanticId.keys[].value` | Value of any semantic ID key         |
+| Field reference                | Description                                           |
+|--------------------------------|-------------------------------------------------------|
+| `$sm#id`                       | Submodel identifier                                   |
+| `$sm#idShort`                  | Submodel short identifier                             |
+| `$sm#semanticId`               | Semantic ID (shortcut for `semanticId.keys[0].value`) |
+| `$sm#semanticId.type`          | Semantic ID reference type                            |
+| `$sm#semanticId.keys[N].type`  | Type of the Nth semantic ID key                       |
+| `$sm#semanticId.keys[N].value` | Value of the Nth semantic ID key                      |
+| `$sm#semanticId.keys[].type`   | Type of any semantic ID key                           |
+| `$sm#semanticId.keys[].value`  | Value of any semantic ID key                          |
 
 #### Submodel Element Fields (`$sme`)
 
-| Field reference                | Description                          |
-|--------------------------------|--------------------------------------|
-| `$sme#idShort`                 | Element short identifier             |
-| `$sme#value`                   | Element value                        |
-| `$sme#valueType`               | XSD value type (e.g. `xs:string`)    |
-| `$sme#language`                | Language tag (for MultiLanguageProperty) |
-| `$sme#semanticId`              | Semantic ID (shortcut for `semanticId.keys[0].value`) |
-| `$sme#semanticId.type`         | Semantic ID reference type           |
-| `$sme#semanticId.keys[N].type` | Type of the Nth semantic ID key      |
-| `$sme#semanticId.keys[N].value`| Value of the Nth semantic ID key     |
-| `$sme#semanticId.keys[].type`  | Type of any semantic ID key          |
-| `$sme#semanticId.keys[].value` | Value of any semantic ID key         |
+| Field reference                 | Description                                           |
+|---------------------------------|-------------------------------------------------------|
+| `$sme#idShort`                  | Element short identifier                              |
+| `$sme#value`                    | Element value                                         |
+| `$sme#valueType`                | XSD value type (e.g. `xs:string`)                     |
+| `$sme#language`                 | Language tag (for MultiLanguageProperty)              |
+| `$sme#semanticId`               | Semantic ID (shortcut for `semanticId.keys[0].value`) |
+| `$sme#semanticId.type`          | Semantic ID reference type                            |
+| `$sme#semanticId.keys[N].type`  | Type of the Nth semantic ID key                       |
+| `$sme#semanticId.keys[N].value` | Value of the Nth semantic ID key                      |
+| `$sme#semanticId.keys[].type`   | Type of any semantic ID key                           |
+| `$sme#semanticId.keys[].value`  | Value of any semantic ID key                          |
 
 Submodel element fields can include an **idShort path** to target a specific element
 in the submodel tree:
@@ -774,24 +960,24 @@ Rules:
 Cast operators convert a field value to a different type. If the conversion fails, the comparison
 evaluates to "invalid" (no match) rather than producing an error.
 
-| Syntax                          | Description    |
-|---------------------------------|----------------|
-| `{"$strCast": <operand>}`      | Cast to string |
-| `{"$numCast": <operand>}`      | Cast to number |
-| `{"$boolCast": <operand>}`     | Cast to boolean |
+| Syntax                         | Description      |
+|--------------------------------|------------------|
+| `{"$strCast": <operand>}`      | Cast to string   |
+| `{"$numCast": <operand>}`      | Cast to number   |
+| `{"$boolCast": <operand>}`     | Cast to boolean  |
 | `{"$dateTimeCast": <operand>}` | Cast to DateTime |
-| `{"$timeCast": <operand>}`     | Cast to time   |
-| `{"$hexCast": <operand>}`      | Cast to hex    |
+| `{"$timeCast": <operand>}`     | Cast to time     |
+| `{"$hexCast": <operand>}`      | Cast to hex      |
 
 #### DateTime Extraction Operators
 
 Extract a component from a DateTime value for numeric comparison:
 
-| Syntax                        | Description          | Range              |
-|-------------------------------|----------------------|--------------------|
-| `{"$year": <operand>}`       | Extract year         |                    |
-| `{"$month": <operand>}`      | Extract month        | 1-12               |
-| `{"$dayOfMonth": <operand>}` | Extract day of month | 1-31               |
+| Syntax                       | Description          | Range             |
+|------------------------------|----------------------|-------------------|
+| `{"$year": <operand>}`       | Extract year         |                   |
+| `{"$month": <operand>}`      | Extract month        | 1-12              |
+| `{"$dayOfMonth": <operand>}` | Extract day of month | 1-31              |
 | `{"$dayOfWeek": <operand>}`  | Extract day of week  | 1 (Mon) - 7 (Sun) |
 
 ### Examples
