@@ -6,6 +6,19 @@ The twinsphere Cloud Platform follows the semantic versioning format in the form
 
 ---
 
+## Cloud 1.34
+
+*Not yet released*.
+
+**What's new:**
+
+- **[API]** **AI agents** - your tenant offers a read-only [MCP server](cloud-mcp.md) at
+    `https://{twinsphereTenantURL}/mcp`. AI agents such as Claude, GitHub Copilot or Cursor find twins by ID, name,
+    serial number, part number or order code and give an overview of a twin, limited to the data you can read. The
+    tenant overview in the [Manage UI](management-ui.md) shows the MCP URL and the client ID.
+
+---
+
 ## Cloud 1.33
 
 *Released on 01-Dec-2026*.
