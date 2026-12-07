@@ -166,6 +166,7 @@ codes of the ID Resolver for its rules. A tenant in planned maintenance answers 
 | `principal-not-found` | 404 | The principal does not exist |
 | `principal-not-provisioned` | 403 | The principal has no twinsphere account in the organization yet |
 | `principal-not-in-organization` | 403 | The principal is not assigned to the organization |
+| `invalid-principal-attributes` | 400 | The [attributes](cloud-abac.md#principal-attributes-and-policy-variables) of a principal break a rule for their names or values |
 | `principal-context-not-found` | 404 | No twinsphere account exists for the principal |
 | `role-assignment-not-found` | 404 | The role assignment does not exist |
 | `role-assignment-already-exists` | 409 | The role assignment already exists |
