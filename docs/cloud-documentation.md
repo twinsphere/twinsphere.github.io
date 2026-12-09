@@ -51,27 +51,28 @@ The profiles of the repository base, with their SSP numbers in parentheses (for 
 |--------------------------------|--------------------------------------------------------------------------|
 | AAS Repository                 | Full (001), Read (002), Query (003)                                      |
 | Submodel Repository            | Full (001), Read (002), Template (003), Template Read (004), Query (005) |
-| Concept Description Repository | Full (001), Query (002)                                                  |
-| AAS Registry (implicit)        | Read (002), Query (004), Minimal Read (005)                              |
-| Submodel Registry (implicit)   | Read (002), Query (004)                                                  |
+| Concept Description Repository | Full (001)                                                               |
+| AAS Registry (implicit)        | Read (002), Minimal Read (005)                                           |
+| Submodel Registry (implicit)   | Read (002)                                                               |
 | Discovery (implicit)           | Read (002)                                                               |
 
 The profiles of an instance base:
 
-| Service           | Profiles                                                            |
-|-------------------|---------------------------------------------------------------------|
-| AAS Registry      | Full (001), Read (002), Bulk (003), Query (004), Minimal Read (005) |
-| Submodel Registry | Full (001), Read (002), Bulk (003), Query (004)                     |
-| Discovery         | Full (001), Read (002)                                              |
+| Service           | Profiles                                               |
+|-------------------|--------------------------------------------------------|
+| AAS Registry      | Full (001), Read (002), Bulk (003), Minimal Read (005) |
+| Submodel Registry | Full (001), Read (002), Bulk (003)                     |
+| Discovery         | Full (001), Read (002)                                 |
 
 The Twin API serves every operation of the profiles it declares. The few operations twinsphere does not support yet
-answer `501 Not Implemented`, as the IDTA specification allows:
+answer `501 Not Implemented`, the status IDTA defines for functionality a server does not support:
 
 - the invocation of an Operation (`…/invoke`, `…/invoke-async`, `…/operation-status/…`, `…/operation-results/…`)
 - the `PATCH` operations, also through a shell: `PATCH /submodels/{submodelIdentifier}` and
   `PATCH …/submodel-elements/{idShortPath}`, each also with `/$metadata` and `/$value`
-- the queries of concept descriptions and descriptors (`POST /query/concept-descriptions`,
-  `/query/shell-descriptors`, `/query/submodel-descriptors`)
+
+The queries of concept descriptions and descriptors (`POST /query/concept-descriptions`, `/query/shell-descriptors`,
+`/query/submodel-descriptors`) answer `501 Not Implemented` as well, so their query profiles are not declared yet.
 
 ### Deviations and Extensions
 
@@ -682,10 +683,14 @@ Please note that this modifier is given as a query parameter on the endpoints.
 
 This is implemented for the following endpoints:
 
+- `GET /submodels?extent=`
 - `GET /submodels/{submodelIdentifier}?extent=`
 - `GET /submodels/{submodelIdentifier}/submodel-elements?extent=`
 - `GET /submodels/{submodelIdentifier}/submodel-elements/{idShortPath}?extent=`
 - the `$value` of these endpoints
+
+The modifier applies to every BLOB in the response, at any depth, including a BLOB held as an annotation of an
+annotated relationship element or as a variable of an operation.
 
 `withoutBlobValue`
 
