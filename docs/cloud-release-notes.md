@@ -8,47 +8,15 @@ The twinsphere Cloud Platform follows the semantic versioning format in the form
 
 ## Cloud 1.34
 
-*Released on DD-MMM-yyyy*.
+*Released on 10-Dec-2026*.
 
 **Breaking changes:**
 
-- **[API]** The serialization modifiers take effect as IDTA defines them: `level=core` returns only the direct
-    children of the requested submodel or element, without their own children, and `extent=withBlobValue` is
-    case-insensitive. An unknown `level` or `extent` answers `400` instead of being ignored. See
-    [Serialization Modifiers](cloud-documentation.md#serialization-modifiers)
-- **[API]** `GET /serialization` includes the concept descriptions by default (`includeConceptDescriptions=true`),
-    and answers `Accept: application/aas+zip` and `application/asset-administration-shell-package+xml` with an AASX
-    package instead of XML
-
-**What's new:**
-
-- **[API]** **Twin API** - the tenant serves the AAS API, the Twin API, under
-    `https://{twinsphereTenantURL}/`**`twin`**`/api/v3`, next to the proprietary Sphere API under
-    `https://{twinsphereTenantURL}/sphere/api/v1`. The AASX import and the search move into the Sphere API. Each API
-    has its own OpenAPI document under its base and its own Swagger UI. See
-    [API Base and Documents](cloud-documentation.md#api-base-and-documents)
-- **[API]** **Documents for client generators** - both APIs offer a second OpenAPI document that OpenAPI Generator
-    (C#, Java, Go) and oapi-codegen turn into a working client. See [Client Generation](cloud-client-generation.md)
-- **[API]** **Superpaths** - submodels and their elements can be read and written through the shell that references
-    them (`/shells/{aasIdentifier}/submodels/{submodelIdentifier}/…`), and the submodel descriptors of a shell
-    descriptor through the shell registry (`/shell-descriptors/{aasIdentifier}/submodel-descriptors`). The repository
-    declares the IDTA profiles AAS Repository Full and Read. See
-    [Submodels Through the Shell](cloud-documentation.md#submodels-through-the-shell)
-- **[API]** `GET /description` lists the IDTA profiles the Twin API and each registry or discovery instance support,
-    and links their OpenAPI document and Swagger UI. See [IDTA Profiles](cloud-documentation.md#idta-profiles)
-- **[API]** New reads: `GET /shells/{aasIdentifier}/$reference`, `GET /submodels/{submodelIdentifier}/$reference`, and
-    `$metadata`, `$reference`, `$value` and `$path` for all submodels (`GET /submodels/$metadata`, …)
-- **[API]** **Documented differences from IDTA** - where the Twin API knowingly answers differently from the IDTA
-    specification or offers more, the OpenAPI document says so and why, in `x-twinsphere-deviation` and
-    `x-twinsphere-extension`. The Swagger UI shows them, groups the operations by IDTA API and offers a view per IDTA
-    service specification. See [Deviations and Extensions](cloud-documentation.md#deviations-and-extensions)
-
-**Important changes:**
-
-- **[Deprecation]** **[API]** **Previous paths and URLs** - the Twin API moved under `/twin`, and the AASX import and
-    the search moved into the Sphere API (see [API Base and Documents](cloud-documentation.md#api-base-and-documents)).
-    The previous paths and URLs below still work, but **only for a limited time** — please switch to the new ones now.
-    We will announce in time when they are removed.
+- **[Deprecation]** **[API]** **Clear separation of the Twin API and the Sphere API** - see the entry of the same
+    name under **What's new**. The IDTA AAS API of each tenant moved under `/twin`, and the AASX import and the search
+    moved into the Sphere API (see [API Base and Documents](cloud-documentation.md#api-base-and-documents)). The
+    previous paths and URLs below still work, but **they are deprecated**, so please update your clients as soon as
+    possible. We will announce in advance when the previous paths are removed.
 
     | Previous                                                     | New                           |
     |--------------------------------------------------------------|-------------------------------|
@@ -60,13 +28,46 @@ The twinsphere Cloud Platform follows the semantic versioning format in the form
     | `/sphere/swagger/v1/swagger.json`                            | `/sphere/api/v1/openapi.json` |
     | `/swagger/index.html` (redirects)                            | `/twin/swagger/index.html`    |
 
-    The file repository, the AASX import and the search are no longer part of the Twin API document. Responses to
-    requests on the previous Twin paths already link to `/twin`, for example in `Location` headers and the `href` of
-    derived descriptors
-- **[API]** The Operation invocation, every PATCH of a submodel or submodel element, also through a shell, and the
-    queries of concept descriptions and descriptors answer `501 Not Implemented` instead of `404` or `405`, so that
-    the Twin API offers every operation of the IDTA profiles it declares. IDTA lets a server answer `501` for an
-    operation it does not support yet
+**What's new:**
+
+- **[API]** **Clear separation of the Twin API and the Sphere API** - we completed the separation of the official
+    IDTA AAS API, which we call the Twin API, from our proprietary extensions around the standard, which we call the
+    Sphere API. Each API is served under its own base, with its own OpenAPI document and its own Swagger UI. See
+    [API Base and Documents](cloud-documentation.md#api-base-and-documents)
+
+    | API        | Base URL                                              |
+    |------------|-------------------------------------------------------|
+    | Twin API   | `https://{twinsphereTenantURL}/`**`twin`**`/api/v3`   |
+    | Sphere API | `https://{twinsphereTenantURL}/`**`sphere`**`/api/v1` |
+
+- **[API]** **Documents for client generators** - both APIs offer a second OpenAPI document that OpenAPI Generator
+    (C#, Java, Go) and oapi-codegen turn into a working client. See [Client Generation](cloud-client-generation.md)
+
+- **[API]** **IDTA service profiles** - the Twin API implements the service profiles (SSP) below of the IDTA
+    specification Part 2 (v3.1.3) and serves every operation of the profiles it declares. `GET /twin/api/v3/description`
+    lists the profiles of the repository base, and `GET /twin/{instance}/api/v3/description` those of a registry or
+    discovery instance. See [IDTA Profiles](cloud-documentation.md#idta-profiles)
+
+    | Service                        | Profiles                                   |
+    |--------------------------------|--------------------------------------------|
+    | AAS Repository                 | Full, Read, Query                          |
+    | Submodel Repository            | Full, Read, Template, Template Read, Query |
+    | Concept Description Repository | Full                                       |
+    | AAS Registry                   | Full, Read, Bulk, Minimal Read             |
+    | Submodel Registry              | Full, Read, Bulk                           |
+    | Discovery                      | Full, Read                                 |
+
+    The registries and the discovery of the repository base, which are implicit, declare only their read profiles
+
+**Important changes:**
+
+- **[API]** The serialization modifiers take effect as IDTA defines them: `level=core` returns only the direct
+    children of the requested submodel or element, without their own children, and `extent=withBlobValue` is
+    case-insensitive. An unknown `level` or `extent` answers `400` instead of being ignored. See
+    [Serialization Modifiers](cloud-documentation.md#serialization-modifiers)
+- **[API]** `GET /serialization` includes the concept descriptions by default (`includeConceptDescriptions=true`),
+    and answers `Accept: application/aas+zip` and `application/asset-administration-shell-package+xml` with an AASX
+    package instead of XML
 - **[API]** Stricter input validation, answered with `400`: an empty filter (`semanticId`, `assetType`, `assetIds`)
     instead of returning everything, an `assetType` that is not base64url-encoded, an overlong `semanticId` or
     `assetType`, a JSON body with a duplicate property, the `$value` or `$metadata` of a Capability or Operation, and
@@ -83,9 +84,9 @@ The twinsphere Cloud Platform follows the semantic versioning format in the form
 - **[API]** `$metadata` now answers as IDTA specifies: the metadata of an element leaves out `entityType`, `first`,
     `second`, `annotations` and `contentType`
 - **[API]** The bulk operations of the registries now answer as IDTA specifies: `GET …/bulk/status/{handleId}`
-    answers a finished operation with `302` to `…/bulk/result/{handleId}` instead of `200` with the outcome. The result
-    answers `204` on success and `400` with the messages on failure. An accepted bulk request carries the status URL in
-    its `Location` header
+    answers a finished operation with `302` to `…/bulk/result/{handleId}` instead of `200` with the outcome. The
+    result answers `204` on success and `400` with the messages on failure. An accepted bulk request carries the status
+    URL in its `Location` header
 - **[API]** `DELETE /shells/{aasIdentifier}/submodel-refs/{submodelIdentifier}` answers `404` with the error code
     `submodel-reference-not-found` when the shell does not reference the submodel, as IDTA specifies. It answered
     `204` when the shell referenced no submodel at all, and `500` when it referenced other submodels
