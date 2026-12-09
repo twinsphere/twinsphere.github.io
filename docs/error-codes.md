@@ -38,7 +38,7 @@ A request for a path or an API version that does not exist is answered without a
 These codes are shared by the APIs, each API uses the ones that apply to it.
 
 | Code | HTTP status | Meaning |
-|------|-------------|---------|
+| ---- | ----------- | ------- |
 | `validation-failed` | 400 | The request is invalid, the text names the offending value |
 | `invalid-json` | 400 | The request body is not valid JSON or does not match the expected structure |
 | `unauthorized` | 401 | The request carries no valid credentials |
@@ -51,7 +51,7 @@ These codes are shared by the APIs, each API uses the ones that apply to it.
 | `internal-error` | 500 | An unexpected error occurred, please contact us and quote the `correlationId` |
 | `feature-not-activated` | 501 | The feature is not activated for your tenant |
 | `bad-gateway` | 502 | A service required to process the request could not be reached |
-| `service-unavailable` | 503 | The service cannot take the request right now, retry later (after `Retry-After` if set) |
+| `service-unavailable` | 503 | The service cannot take the request now, retry later (after `Retry-After` if set) |
 | `gateway-timeout` | 504 | A service required to process the request did not answer in time |
 
 ## Cloud API
@@ -63,7 +63,7 @@ Codes for a missing or a duplicate resource name the resource type:
 `concurrent-modification` (409), its text names the resource.
 
 | Resource | Example code |
-|----------|--------------|
+| -------- | ------------ |
 | Asset Administration Shell | `aas-not-found` |
 | Submodel | `submodel-not-found` |
 | Submodel element | `submodel-element-not-found` |
@@ -85,7 +85,7 @@ A request that refers to a resource which does not exist, for example in its bod
 ### Further codes
 
 | Code | HTTP status | Meaning |
-|------|-------------|---------|
+| ---- | ----------- | ------- |
 | `invalid-identifier-encoding` | 400 | An identifier in the path is not valid base64url |
 | `identifier-mismatch` | 400 | The identifier in the path does not match the id in the body |
 | `invalid-file-path` | 400 | The file path is malformed or not a valid twinsphere file path |
@@ -103,7 +103,9 @@ A request that refers to a resource which does not exist, for example in its bod
 | `semantic-schema-not-found` | 404 | The requested semantic schema does not exist |
 | `submodel-value-not-found` | 404 | The submodel has no elements with a value |
 | `parent-element-not-found` | 404 | The parent element does not exist or cannot hold submodel elements |
+| `element-not-allowed-in-parent` | 400 | The parent element cannot hold this kind of element |
 | `submodel-reference-exists` | 409 | The AAS already references this submodel |
+| `submodel-reference-not-found` | 404 | The AAS does not reference this submodel |
 | `cursor-not-found` | 404 | The paging cursor does not exist for this AAS |
 | `file-element-not-found` | 404 | The element does not exist or is neither a File nor a Blob |
 | `attachment-not-found` | 404 | The File or Blob element has no attachment |
@@ -119,7 +121,7 @@ A request that refers to a resource which does not exist, for example in its bod
 ### SAP BNAC Fulfillment Service
 
 | Code | HTTP status | Meaning |
-|------|-------------|---------|
+| ---- | ----------- | ------- |
 | `bnac-configuration-not-found` | 404 | No BNAC configuration is stored for your tenant |
 | `bnac-configuration-incomplete` | 400 | The BNAC configuration lacks what this operation needs, e.g. credentials |
 | `invalid-bnac-configuration` | 400 | The BNAC configuration is invalid |
@@ -153,7 +155,7 @@ The Manage API passes on the codes of the Cloud API for the [tenant views](manag
 codes of the ID Resolver for its rules. A tenant in planned maintenance answers with `TENANT_MAINTENANCE`.
 
 | Code | HTTP status | Meaning |
-|------|-------------|---------|
+| ---- | ----------- | ------- |
 | `organization-not-found` | 404 | The organization does not exist |
 | `tenant-not-found` | 404 | The tenant does not exist in the organization |
 | `user-not-found` | 404 | The user does not exist |
@@ -193,7 +195,7 @@ codes of the ID Resolver for its rules. A tenant in planned maintenance answers 
 ### ID Resolver
 
 | Code | HTTP status | Meaning |
-|------|-------------|---------|
+| ---- | ----------- | ------- |
 | `id-too-short` | 400 | The ID is shorter than the minimum length |
 | `invalid-resolution-rule` | 400 | The [rule](management-resolver.md) is invalid, the text names the reason |
 | `tenant-not-in-organization` | 400 | The rule points to a tenant outside the organization |
