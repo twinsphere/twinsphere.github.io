@@ -86,6 +86,9 @@ The twinsphere Cloud Platform follows the semantic versioning format in the form
     answers a finished operation with `302` to `…/bulk/result/{handleId}` instead of `200` with the outcome. The result
     answers `204` on success and `400` with the messages on failure. An accepted bulk request carries the status URL in
     its `Location` header
+- **[API]** `DELETE /shells/{aasIdentifier}/submodel-refs/{submodelIdentifier}` answers `404` with the error code
+    `submodel-reference-not-found` when the shell does not reference the submodel, as IDTA specifies. It answered
+    `204` when the shell referenced no submodel at all, and `500` when it referenced other submodels
 
 **Fixes:**
 
