@@ -6,6 +6,12 @@ The twinsphere Cloud Platform follows the semantic versioning format in the form
 
 ---
 
+## Cloud 1.35
+
+*Released on DD-MMM-yyyy*.
+
+---
+
 ## Cloud 1.34
 
 *Released on 10-Dec-2026*.
