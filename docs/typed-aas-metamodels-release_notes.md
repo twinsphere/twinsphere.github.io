@@ -10,6 +10,31 @@ releases.
 
 <!--markdownlint-disable no-emphasis-as-heading -->
 
+## twinsphere.TypedAasMetamodels 1.3.5-rc.1
+
+*Released on 11-December-2026*.
+
+- **[TAM] [Bugfix]** The ValueOnly serialization of unset and empty submodel elements now follows the specification.
+  Unset elements outside of lists no longer cause an exception, but are serialized like their counterparts inside lists
+  (`null`, an empty list, or an empty object, depending on the type). Unset children of collections, submodels, entity
+  statements and annotations are skipped. Entities without an entity type omit the `entityType` field instead of
+  throwing, and annotated relationship elements now emit their annotations as an object keyed by idShort in the
+  `annotations` field (previously `annotation`), omitted if there are none.
+- **[TAM] [Bugfix]** The ValueOnly serialization of entities now writes `globalAssetId` as a plain string and
+  `specificAssetIds` as a named array, independent of the entity type. Both fields are omitted when unset.
+  The `externalSubjectId` of a SpecificAssetId is treated as optional.
+- **[TAM] [Bugfix]** References and SpecificAssetIds are now serialized in their normal format in ValueOnly
+  serialization, as required by the specification. This adds the missing `referredSemanticId` of References, as well as
+  `semanticId` and `supplementalSemanticIds` of SpecificAssetIds.
+- **[TAM] [Bugfix]** Blob values are now correctly base64-encoded in ValueOnly serialization. Previously, they were
+  decoded as UTF-8 text, which corrupted binary content. Empty values are omitted.
+- **[TAM] [Bugfix]** The ValueOnly serialization now emits valid JSON numbers. XSD lexical forms such as `+5`, `007`,
+  `.5`, `5.` or `1E5` are normalized. The 2^53-1 limit of IDTA-01001 applies to `decimal` (integer part), `integer`,
+  `positiveInteger`, `nonNegativeInteger`, `negativeInteger`, `nonPositiveInteger` and `unsignedLong`; bounded types
+  such as `long` are unaffected. `INF`, `-INF`, `NaN` and values beyond this limit are written as JSON strings instead
+  of throwing.
+- **[Semantics]** Released as version 1.3.5 together with TAM.
+
 ## twinsphere.TypedAasMetamodels 1.3.4
 
 *Released on 13-November-2026*.
