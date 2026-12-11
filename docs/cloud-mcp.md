@@ -18,42 +18,31 @@ change anything.
 You find the MCP URL and the client ID of your tenant in the [Manage UI](management-ui.md): open your tenant, the
 **AI agents** section on the overview shows both with a copy button.
 
-## Tools
+## What agents can do
 
-The tools speak about **twins** and their **aspects** rather than shells, submodels and elements.
+Agents use two tools that speak about **twins** and their **aspects** rather than shells, submodels and elements:
 
-- `twins_find(query, kind)` finds twins by what identifies an asset: the content of an ID link or QR code, a URN, a
-  serial number, a part or article number, an order code, the twin's name, or another value from the twin's data. It
-  returns up to 10 candidates, and `truncated` tells whether more may exist.
-- `twins_get(id)` gives an overview of one twin: how it is identified, whether it describes a product type or a single
-  instance, the twin of its type, which aspects it has, its identity data such as manufacturer and serial number,
-  the number of documents, and its thumbnail. `id` is a twin ID or global asset ID, for example from `twins_find`.
+- `twins_find` finds twins by the content of an ID link or QR code, an asset ID, the name, a serial number, a part or
+  order number, or any other value in the twin's data.
+- `twins_get` gives an overview of one twin: how it is identified, whether it describes a product type or a single
+  instance, its identity data such as manufacturer and serial number, and which aspects it has: identity, technical
+  data, documents, contacts, structure and carbon footprint.
 
-The aspects of a twin are `identity`, `technical-data`, `documents`, `contacts`, `structure` and `carbon-footprint`.
-Submodels that belong to none of them are listed with their name and semantic ID.
+Ask in plain language, for example:
 
-### Searching with `twins_find`
+- "Which twins have the serial number SN-4711?"
+- "What is this twin? `https://id.example.com/sn/4711`"
+- "Who is the manufacturer of the twin named Pump-01, and does it have a carbon footprint?"
 
-`query` is the text to search for, and `kind` says where to look:
+The agent picks the tool and its parameters on its own; the server describes both to it.
 
-| `kind` | Searches |
-| --- | --- |
-| `id` | Twin ID, global asset ID or, with a read role (see below), the specific asset IDs of the asset |
-| `name` | Name of the twin; with a read role also names that contain `query` |
-| `serial-number` | `SerialNumber` in the Digital Nameplate |
-| `part-number` | `ProductArticleNumberOfManufacturer` in the Digital Nameplate |
-| `order-code` | `OrderCodeOfManufacturer` in the Digital Nameplate |
-| `value` | Any value in the twin's data, including text in any language |
+## Access
 
-Values must match exactly, including upper and lower case. Exact matches come first.
-
-Searching the specific asset IDs with `id`, part of the name with `name`, and searching with `serial-number`,
-`part-number`, `order-code` and `value` need a [role](management-roles.md) that lets you read all data of the tenant
-(Tenant Global Reader or higher). If your access comes only from [access policies](cloud-abac.md), `twins_find` finds
-twins by their exact ID, global asset ID or name, among those your policies let you read, and answers the other
-kinds with an error that says so.
-
-If a search finds nothing, search again with another `kind` that fits the value.
+Agents read what you can read. Users and service accounts with a [role](management-roles.md) that lets them read
+all data of the tenant (Tenant Global Reader or higher) can search in every way listed above. If your access comes
+only from [access policies](cloud-abac.md), agents find twins only by their exact ID, global asset ID or name, among
+those your policies let you read. A search by serial number, part number, order code or other data then answers with
+an error that says a read role is needed.
 
 ## Authentication
 
@@ -81,7 +70,8 @@ Tokens expire after about an hour, so request a new one in time, or let your MCP
 
 ## Set up your AI agent
 
-Replace `{mcpUrl}` and `{clientId}` with the values from the Manage UI.
+The steps below cover Claude, Claude Code, Visual Studio Code and Cursor. Microsoft Copilot Studio is not supported
+yet. Replace `{mcpUrl}` and `{clientId}` with the values from the Manage UI.
 
 ### Claude (claude.ai, Claude Desktop)
 
@@ -142,10 +132,6 @@ Add the server to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json`
 ```
 
 Open **Settings > MCP**, click **Connect** next to `twinsphere` and sign in with twinsphere ID.
-
-### Microsoft Copilot Studio
-
-Copilot Studio is not supported yet.
 
 ## Limits
 
