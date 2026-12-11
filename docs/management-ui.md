@@ -26,3 +26,6 @@ The tenant view shows a single tenant. Which pages you see in it depends on your
 [Roles](management-roles.md).
 
 [![Tenant view](img/twinsphere_manage_tenant_view.png)](img/twinsphere_manage_tenant_view.png)
+
+The **AI agents** section on the tenant overview shows the MCP URL and the MCP client ID of the tenant, which you need
+to connect an AI agent, see [AI Agents (MCP)](cloud-mcp.md).
