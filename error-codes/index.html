@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://docs.aas.conplement.cloud/error-codes/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Error codes - Documentation of twinsphere Suite by conplement AG</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Error codes";
+        var mkdocs_page_input_path = "error-codes.md";
+        var mkdocs_page_url = "/error-codes/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="..">
+          <img src="../img/twinsphere-logo.png" class="logo" alt="Logo"/>
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../contact/">Contact us</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../status/">Status</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quotas-and-limits/">Quotas and limits</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Error codes</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#general-codes">General codes</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cloud-api">Cloud API</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#resource-codes">Resource codes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#further-codes">Further codes</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#sap-bnac-fulfillment-service">SAP BNAC Fulfillment Service</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#metamodel-validation">Metamodel validation</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#manage-api">Manage API</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#id-resolver">ID Resolver</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#legacy-codes">Legacy codes</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">twinsphere ID</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../id-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Users</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../id-registration/">Registration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../id-login/">Login</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../id-password-reset/">Password reset</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../id-service-accounts/">Service accounts</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Management</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-ui/">Manage UI</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-api/">Manage API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-roles/">Roles</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-licensing/">Licensing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-resolver/">ID Resolver</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cloud</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-documentation/">API Documentation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Proprietary Features</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-proprietary-features/">Overview</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-events/">Events</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-search/">Search</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-push-service/">Push Service</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-bnac-fulfillment/">SAP BNAC Fulfillment Service</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-semantic-connector/">Semantic Connector</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-vdi2770-connector/">VDI 2770 Connector</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-dcc-connector/">DCC Connector</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-file-filter-queries/">File Filter Queries</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-statistics/">Statistics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-abac/">ABAC (Attribute Based Access Control)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-auth/">Authentication</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-ip-allowlist/">IP Allowlist</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-mcp/">AI Agents (MCP)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-client-generation/">Client Generation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-release-notes/">Release Notes</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Studio</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-general-features/">General Features</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-statistics/">Statistics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-catalogue/">Catalogue</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-twin-builder/">Twin Builder</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-release-notes/">Release Notes</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Viewer</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../viewer-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../viewer-features/">Features</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../viewer-release-notes/">Release Notes</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Development libraries (DevKit)</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-submodels/">Supported Submodels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-validation/">Validation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-versioning/">Versioning</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-release_notes/">Release Notes DevKit</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-rulebook-release_notes/">Release Notes Rulebook</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-experimental-release_notes/">Release Notes Experimental</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Validator</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../twinfix-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../twinfix-release_notes/">Release Notes</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tips & Tricks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tips-common-validation-errors/">Common Validation Errors</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Documentation of twinsphere Suite by conplement AG</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Error codes</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="error-codes">Error Codes</h1>
+<p>Every error response of the twinsphere APIs carries one or more messages. Each message has a machine-readable <code>code</code>
+next to its human-readable <code>text</code>:</p>
+<pre class="highlight"><code class="language-json">{
+  "messages": [
+    {
+      "code": "aas-not-found",
+      "messageType": "Error",
+      "text": "AAS 'https://example.com/aas/4711' does not exist.",
+      "correlationId": "0HN8R3K2J5Q1V:00000001",
+      "timestamp": "2026-11-06T09:41:12.1234567Z"
+    }
+  ]
+}</code></pre>
+<ul>
+<li><strong><code>code</code></strong> identifies the error case. It stays stable across releases, so your client can react to it without
+    parsing the text.</li>
+<li><strong><code>text</code></strong> explains the error for a human reader. Its wording may change at any time, so do not parse it.</li>
+<li><strong><code>correlationId</code></strong> identifies the request. Please quote it when you <a href="../contact/">contact us</a> about an error.</li>
+<li>The <strong>HTTP status</strong> keeps its usual meaning. Several codes share one status, the code tells them apart.</li>
+</ul>
+<p>A response can carry several messages, for example one per invalid value of a request. New codes may be added in
+any release; treat an unknown code like the generic code of its HTTP status.</p>
+<p>A request for a path or an API version that does not exist is answered without a code; rely on its HTTP status.</p>
+<div class="admonition note">
+<p class="admonition-title">Changed in Cloud 1.33</p>
+<p>Before Cloud 1.33, <code>code</code> carried the HTTP status as a string (for example <code>"404"</code>), apart from the four codes
+listed under <a href="#legacy-codes">legacy codes</a> and <code>AASXFileValidation</code> and <code>Vdi2770FileValidation</code>, which are now
+<code>invalid-aasx-file</code> and <code>invalid-vdi2770-file</code>. See the <a href="../cloud-release-notes/#cloud-133">release notes</a>.</p>
+</div>
+<h2 id="general-codes">General codes</h2>
+<p>These codes are shared by the APIs, each API uses the ones that apply to it.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>HTTP status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>validation-failed</code></td>
+<td>400</td>
+<td>The request is invalid, the text names the offending value</td>
+</tr>
+<tr>
+<td><code>invalid-json</code></td>
+<td>400</td>
+<td>The request body is not valid JSON or does not match the expected structure</td>
+</tr>
+<tr>
+<td><code>unauthorized</code></td>
+<td>401</td>
+<td>The request carries no valid credentials</td>
+</tr>
+<tr>
+<td><code>forbidden</code></td>
+<td>403</td>
+<td>You are not allowed to perform this operation</td>
+</tr>
+<tr>
+<td><code>not-found</code></td>
+<td>404</td>
+<td>The requested resource does not exist</td>
+</tr>
+<tr>
+<td><code>already-exists</code></td>
+<td>409</td>
+<td>A resource with this identity already exists</td>
+</tr>
+<tr>
+<td><code>not-acceptable</code></td>
+<td>406</td>
+<td>None of the response formats your request accepts is supported</td>
+</tr>
+<tr>
+<td><code>concurrent-modification</code></td>
+<td>409</td>
+<td>The data was changed by another request at the same time, repeat your request</td>
+</tr>
+<tr>
+<td><code>unsupported-media-type</code></td>
+<td>415</td>
+<td>The content type of the request is not supported</td>
+</tr>
+<tr>
+<td><code>internal-error</code></td>
+<td>500</td>
+<td>An unexpected error occurred, please contact us and quote the <code>correlationId</code></td>
+</tr>
+<tr>
+<td><code>feature-not-activated</code></td>
+<td>501</td>
+<td>The feature is not activated for your tenant</td>
+</tr>
+<tr>
+<td><code>bad-gateway</code></td>
+<td>502</td>
+<td>A service required to process the request could not be reached</td>
+</tr>
+<tr>
+<td><code>service-unavailable</code></td>
+<td>503</td>
+<td>The service cannot take the request now, retry later (after <code>Retry-After</code> if set)</td>
+</tr>
+<tr>
+<td><code>gateway-timeout</code></td>
+<td>504</td>
+<td>A service required to process the request did not answer in time</td>
+</tr>
+</tbody>
+</table>
+<h2 id="cloud-api">Cloud API</h2>
+<h3 id="resource-codes">Resource codes</h3>
+<p>Codes for a missing or a duplicate resource name the resource type:
+<code>&lt;resource&gt;-not-found</code> (404) and <code>&lt;resource&gt;-exists</code> (409). A concurrent change of a resource is reported as
+<code>concurrent-modification</code> (409), its text names the resource.</p>
+<table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Example code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Asset Administration Shell</td>
+<td><code>aas-not-found</code></td>
+</tr>
+<tr>
+<td>Submodel</td>
+<td><code>submodel-not-found</code></td>
+</tr>
+<tr>
+<td>Submodel element</td>
+<td><code>submodel-element-not-found</code></td>
+</tr>
+<tr>
+<td>Concept description</td>
+<td><code>concept-description-not-found</code></td>
+</tr>
+<tr>
+<td>AAS descriptor</td>
+<td><code>aas-descriptor-not-found</code></td>
+</tr>
+<tr>
+<td>Submodel descriptor</td>
+<td><code>submodel-descriptor-not-found</code></td>
+</tr>
+<tr>
+<td>Asset link</td>
+<td><code>asset-link-not-found</code></td>
+</tr>
+<tr>
+<td>File</td>
+<td><code>file-not-found</code></td>
+</tr>
+<tr>
+<td>Access policy</td>
+<td><code>access-policy-not-found</code></td>
+</tr>
+<tr>
+<td>Push target</td>
+<td><code>push-target-not-found</code></td>
+</tr>
+<tr>
+<td>Push job</td>
+<td><code>push-job-not-found</code></td>
+</tr>
+<tr>
+<td>Job</td>
+<td><code>job-not-found</code></td>
+</tr>
+<tr>
+<td>Bulk operation</td>
+<td><code>bulk-operation-not-found</code></td>
+</tr>
+<tr>
+<td>BNAC fulfillment</td>
+<td><code>bnac-fulfillment-not-found</code></td>
+</tr>
+</tbody>
+</table>
+<p>A request that refers to a resource which does not exist, for example in its body, is answered with 400 and
+<code>unknown-aas</code>, <code>unknown-file</code> or <code>unknown-push-target</code>.</p>
+<h3 id="further-codes">Further codes</h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>HTTP status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>invalid-identifier-encoding</code></td>
+<td>400</td>
+<td>An identifier in the path is not valid base64url</td>
+</tr>
+<tr>
+<td><code>identifier-mismatch</code></td>
+<td>400</td>
+<td>The identifier in the path does not match the id in the body</td>
+</tr>
+<tr>
+<td><code>invalid-file-path</code></td>
+<td>400</td>
+<td>The file path is malformed or not a valid twinsphere file path</td>
+</tr>
+<tr>
+<td><code>invalid-query</code></td>
+<td>400</td>
+<td>The <a href="../cloud-documentation/#query-language">query</a> is not valid</td>
+</tr>
+<tr>
+<td><code>invalid-search-query</code></td>
+<td>400</td>
+<td>The <a href="../cloud-search/">search</a> query is invalid or cannot be executed</td>
+</tr>
+<tr>
+<td><code>invalid-aasx-file</code></td>
+<td>400</td>
+<td>The uploaded AASX file is empty or has an unsupported content type</td>
+</tr>
+<tr>
+<td><code>invalid-aasx-package</code></td>
+<td>400</td>
+<td>The AASX package cannot be opened or read</td>
+</tr>
+<tr>
+<td><code>missing-package-part</code></td>
+<td>400</td>
+<td>A part referenced in the AASX package is missing</td>
+</tr>
+<tr>
+<td><code>invalid-vdi2770-file</code></td>
+<td>400</td>
+<td>The uploaded VDI 2770 package is empty or has an unsupported content type</td>
+</tr>
+<tr>
+<td><code>invalid-vdi2770-package</code></td>
+<td>400</td>
+<td>The VDI 2770 package cannot be converted, further messages give the details</td>
+</tr>
+<tr>
+<td><code>invalid-dcc</code></td>
+<td>400</td>
+<td>The DCC cannot be converted to a submodel</td>
+</tr>
+<tr>
+<td><code>unknown-semantic-schema</code></td>
+<td>400</td>
+<td>The XML document does not reference a semantic schema the connector knows</td>
+</tr>
+<tr>
+<td><code>semantic-schema-violation</code></td>
+<td>400</td>
+<td>The XML document violates its semantic schema</td>
+</tr>
+<tr>
+<td><code>semantic-conversion-failed</code></td>
+<td>400</td>
+<td>The semantic document cannot be converted to a submodel</td>
+</tr>
+<tr>
+<td><code>semantic-schema-not-found</code></td>
+<td>404</td>
+<td>The requested semantic schema does not exist</td>
+</tr>
+<tr>
+<td><code>submodel-value-not-found</code></td>
+<td>404</td>
+<td>The submodel has no elements with a value</td>
+</tr>
+<tr>
+<td><code>parent-element-not-found</code></td>
+<td>404</td>
+<td>The parent element does not exist or cannot hold submodel elements</td>
+</tr>
+<tr>
+<td><code>element-not-allowed-in-parent</code></td>
+<td>400</td>
+<td>The parent element cannot hold this kind of element</td>
+</tr>
+<tr>
+<td><code>submodel-reference-exists</code></td>
+<td>409</td>
+<td>The AAS already references this submodel</td>
+</tr>
+<tr>
+<td><code>submodel-reference-not-found</code></td>
+<td>404</td>
+<td>The AAS does not reference this submodel</td>
+</tr>
+<tr>
+<td><code>cursor-not-found</code></td>
+<td>404</td>
+<td>The paging cursor does not exist for this AAS</td>
+</tr>
+<tr>
+<td><code>file-element-not-found</code></td>
+<td>404</td>
+<td>The element does not exist or is neither a File nor a Blob</td>
+</tr>
+<tr>
+<td><code>attachment-not-found</code></td>
+<td>404</td>
+<td>The File or Blob element has no attachment</td>
+</tr>
+<tr>
+<td><code>file-content-not-found</code></td>
+<td>404</td>
+<td>The content of the file does not exist</td>
+</tr>
+<tr>
+<td><code>thumbnail-not-found</code></td>
+<td>404</td>
+<td>The AAS has no thumbnail</td>
+</tr>
+<tr>
+<td><code>unmanaged-file-path</code></td>
+<td>404</td>
+<td>The file was not uploaded to twinsphere, so it cannot be downloaded from here</td>
+</tr>
+<tr>
+<td><code>system-entity-locked</code></td>
+<td>423</td>
+<td>The object is managed by twinsphere and cannot be modified</td>
+</tr>
+<tr>
+<td><code>bulk-operation-failed</code></td>
+<td>400</td>
+<td>The bulk operation failed, the text names the reason; its status reports it as well</td>
+</tr>
+<tr>
+<td><code>TENANT_MAINTENANCE</code></td>
+<td>503</td>
+<td>Your tenant is in planned maintenance, please try again later</td>
+</tr>
+<tr>
+<td><code>QUOTA_EXCEEDED</code></td>
+<td>422</td>
+<td>A <a href="../quotas-and-limits/">quota</a> of your tenant is exhausted</td>
+</tr>
+<tr>
+<td><code>PAYLOAD_TOO_LARGE</code></td>
+<td>413</td>
+<td>The submodel exceeds the <a href="../quotas-and-limits/">size limit</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="sap-bnac-fulfillment-service">SAP BNAC Fulfillment Service</h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>HTTP status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>bnac-configuration-not-found</code></td>
+<td>404</td>
+<td>No BNAC configuration is stored for your tenant</td>
+</tr>
+<tr>
+<td><code>bnac-configuration-incomplete</code></td>
+<td>400</td>
+<td>The BNAC configuration lacks what this operation needs, e.g. credentials</td>
+</tr>
+<tr>
+<td><code>invalid-bnac-configuration</code></td>
+<td>400</td>
+<td>The BNAC configuration is invalid</td>
+</tr>
+<tr>
+<td><code>bnac-fulfillment-item-not-found</code></td>
+<td>404</td>
+<td>The line item is not part of this fulfillment</td>
+</tr>
+<tr>
+<td><code>bnac-fulfillment-not-open</code></td>
+<td>400</td>
+<td>The fulfillment is closed or finalized and cannot be changed anymore</td>
+</tr>
+<tr>
+<td><code>bnac-fulfillment-incomplete</code></td>
+<td>400</td>
+<td>The fulfillment cannot be finalized yet, line items still lack equipment</td>
+</tr>
+<tr>
+<td><code>bnac-equipment-request-not-open</code></td>
+<td>400</td>
+<td>The equipment request in SAP BNAC no longer accepts deliveries</td>
+</tr>
+<tr>
+<td><code>bnac-partner-unresolved</code></td>
+<td>400</td>
+<td>The fulfillment has no resolved partner to share the equipment with</td>
+</tr>
+<tr>
+<td><code>bnac-partner-mismatch</code></td>
+<td>400</td>
+<td>The fulfillment belongs to a different partner</td>
+</tr>
+<tr>
+<td><code>bnac-item-invalid-state</code></td>
+<td>400</td>
+<td>The line item is not in a state that allows this action</td>
+</tr>
+<tr>
+<td><code>bnac-item-not-mapped</code></td>
+<td>400</td>
+<td>No shell is mapped to the line item</td>
+</tr>
+<tr>
+<td><code>bnac-item-externally-assigned</code></td>
+<td>400</td>
+<td>The line item carries equipment provided by someone else</td>
+</tr>
+<tr>
+<td><code>bnac-item-not-external</code></td>
+<td>400</td>
+<td>The line item carries no externally provided equipment</td>
+</tr>
+<tr>
+<td><code>bnac-item-already-delivered</code></td>
+<td>400</td>
+<td>The line item was already delivered, deliver it again instead of remapping it</td>
+</tr>
+<tr>
+<td><code>bnac-shell-already-mapped</code></td>
+<td>400</td>
+<td>The shell is already mapped to another line item of this fulfillment</td>
+</tr>
+<tr>
+<td><code>bnac-nameplate-missing</code></td>
+<td>400</td>
+<td>The shell has no Digital Nameplate that SAP BNAC supports</td>
+</tr>
+<tr>
+<td><code>bnac-nameplate-ambiguous</code></td>
+<td>400</td>
+<td>The shell has more than one Digital Nameplate of the same version</td>
+</tr>
+<tr>
+<td><code>bnac-shell-rejected</code></td>
+<td>400</td>
+<td>SAP BNAC rejected the shell, the text lists its findings</td>
+</tr>
+</tbody>
+</table>
+<h3 id="metamodel-validation">Metamodel validation</h3>
+<p>Content that violates the AAS metamodel is rejected with 400 and one message per violation. The code names the
+violated rule, for example <code>id-short-format</code> or <code>value-not-empty</code>. The text describes the violation, including the
+AAS constraint (such as AASd-002), and ends with the path to the offending element.
+<a href="../tips-common-validation-errors/">Common Validation Errors</a> explains the most frequent violations and how to fix
+them.</p>
+<h2 id="manage-api">Manage API</h2>
+<p>The Manage API passes on the codes of the Cloud API for the <a href="../management-api/">tenant views</a> it offers, and the
+codes of the ID Resolver for its rules. A tenant in planned maintenance answers with <code>TENANT_MAINTENANCE</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>HTTP status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>organization-not-found</code></td>
+<td>404</td>
+<td>The organization does not exist</td>
+</tr>
+<tr>
+<td><code>tenant-not-found</code></td>
+<td>404</td>
+<td>The tenant does not exist in the organization</td>
+</tr>
+<tr>
+<td><code>user-not-found</code></td>
+<td>404</td>
+<td>The user does not exist</td>
+</tr>
+<tr>
+<td><code>user-already-member</code></td>
+<td>400</td>
+<td>The user is already a member of the organization</td>
+</tr>
+<tr>
+<td><code>user-in-use</code></td>
+<td>409</td>
+<td>The user still has role assignments, group memberships or licenses, remove them first</td>
+</tr>
+<tr>
+<td><code>user-group-not-found</code></td>
+<td>404</td>
+<td>The user group does not exist</td>
+</tr>
+<tr>
+<td><code>user-group-already-exists</code></td>
+<td>409</td>
+<td>A user group with this ID already exists</td>
+</tr>
+<tr>
+<td><code>user-group-in-use</code></td>
+<td>409</td>
+<td>The user group still has role assignments, remove them first</td>
+</tr>
+<tr>
+<td><code>user-group-member-not-found</code></td>
+<td>404</td>
+<td>The principal is not a member of the user group</td>
+</tr>
+<tr>
+<td><code>principal-not-found</code></td>
+<td>404</td>
+<td>The principal does not exist</td>
+</tr>
+<tr>
+<td><code>principal-not-provisioned</code></td>
+<td>403</td>
+<td>The principal has no twinsphere account in the organization yet</td>
+</tr>
+<tr>
+<td><code>principal-not-in-organization</code></td>
+<td>403</td>
+<td>The principal is not assigned to the organization</td>
+</tr>
+<tr>
+<td><code>principal-context-not-found</code></td>
+<td>404</td>
+<td>No twinsphere account exists for the principal</td>
+</tr>
+<tr>
+<td><code>role-assignment-not-found</code></td>
+<td>404</td>
+<td>The role assignment does not exist</td>
+</tr>
+<tr>
+<td><code>role-assignment-already-exists</code></td>
+<td>409</td>
+<td>The role assignment already exists</td>
+</tr>
+<tr>
+<td><code>unknown-role</code></td>
+<td>400</td>
+<td>The role is not a valid organization role</td>
+</tr>
+<tr>
+<td><code>service-account-not-found</code></td>
+<td>404</td>
+<td>The service account does not exist</td>
+</tr>
+<tr>
+<td><code>foreign-service-account</code></td>
+<td>403</td>
+<td>The service account belongs to another organization</td>
+</tr>
+<tr>
+<td><code>service-account-not-ready</code></td>
+<td>400</td>
+<td>The service account could not be set up and cannot be used, please contact us</td>
+</tr>
+<tr>
+<td><code>service-account-secret-not-found</code></td>
+<td>404</td>
+<td>The secret does not exist</td>
+</tr>
+<tr>
+<td><code>secret-expiry-out-of-range</code></td>
+<td>400</td>
+<td>The expiry date of a secret must lie between 1 day and 2 years from now</td>
+</tr>
+<tr>
+<td><code>not-a-service-account</code></td>
+<td>400</td>
+<td>The principal is not a service account</td>
+</tr>
+<tr>
+<td><code>system-account-creation-denied</code></td>
+<td>403</td>
+<td>You are not allowed to create system service accounts</td>
+</tr>
+<tr>
+<td><code>system-service-account-protected</code></td>
+<td>403</td>
+<td>System service accounts cannot be accessed or modified</td>
+</tr>
+<tr>
+<td><code>license-type-not-configured</code></td>
+<td>400</td>
+<td>No quota is configured for this <a href="../management-licensing/">license</a> type</td>
+</tr>
+<tr>
+<td><code>license-quota-exhausted</code></td>
+<td>400</td>
+<td>No licenses of this type are left</td>
+</tr>
+<tr>
+<td><code>license-already-assigned</code></td>
+<td>409</td>
+<td>The principal already holds this license</td>
+</tr>
+<tr>
+<td><code>license-not-assigned</code></td>
+<td>404</td>
+<td>The principal does not hold this license</td>
+</tr>
+<tr>
+<td><code>license-requires-user</code></td>
+<td>400</td>
+<td>User-bound licenses can only be assigned to users</td>
+</tr>
+<tr>
+<td><code>license-requires-member</code></td>
+<td>400</td>
+<td>Licenses can only be assigned to members of the organization</td>
+</tr>
+<tr>
+<td><code>license-assignments-not-found</code></td>
+<td>404</td>
+<td>No licenses are assigned in the organization</td>
+</tr>
+<tr>
+<td><code>LIMIT_EXCEEDED</code></td>
+<td>422</td>
+<td>A fixed <a href="../quotas-and-limits/">limit</a> is reached</td>
+</tr>
+<tr>
+<td><code>QUOTA_EXCEEDED</code></td>
+<td>422</td>
+<td>A <a href="../quotas-and-limits/">quota</a> of your organization is exhausted</td>
+</tr>
+<tr>
+<td><code>TENANT_MAINTENANCE</code></td>
+<td>503</td>
+<td>The tenant is in planned maintenance, please try again later</td>
+</tr>
+<tr>
+<td><code>identity-provider-error</code></td>
+<td>500</td>
+<td>The identity provider could not complete the request, retry or contact us</td>
+</tr>
+</tbody>
+</table>
+<h3 id="id-resolver">ID Resolver</h3>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>HTTP status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>id-too-short</code></td>
+<td>400</td>
+<td>The ID is shorter than the minimum length</td>
+</tr>
+<tr>
+<td><code>invalid-resolution-rule</code></td>
+<td>400</td>
+<td>The <a href="../management-resolver/">rule</a> is invalid, the text names the reason</td>
+</tr>
+<tr>
+<td><code>tenant-not-in-organization</code></td>
+<td>400</td>
+<td>The rule points to a tenant outside the organization</td>
+</tr>
+<tr>
+<td><code>resolution-rule-not-found</code></td>
+<td>404</td>
+<td>The rule does not exist in the organization</td>
+</tr>
+<tr>
+<td><code>no-matching-resolution-rule</code></td>
+<td>404</td>
+<td>No rule matches the ID</td>
+</tr>
+<tr>
+<td><code>resolution-target-unavailable</code></td>
+<td>404</td>
+<td>The matching rule points to a tenant that is not available anymore</td>
+</tr>
+<tr>
+<td><code>resolution-rule-already-exists</code></td>
+<td>409</td>
+<td>A rule with this prefix and type already exists</td>
+</tr>
+<tr>
+<td><code>resolution-rule-prefix-overlap</code></td>
+<td>409</td>
+<td>The prefix overlaps with a rule of another organization</td>
+</tr>
+</tbody>
+</table>
+<h2 id="legacy-codes">Legacy codes</h2>
+<p><code>QUOTA_EXCEEDED</code>, <code>LIMIT_EXCEEDED</code>, <code>PAYLOAD_TOO_LARGE</code> and <code>TENANT_MAINTENANCE</code> predate the kebab-case codes. They
+keep their spelling, so clients relying on them continue to work.
+<code>ENVIRONMENT_MAINTENANCE</code> is spelled the same way. Like <code>TENANT_MAINTENANCE</code>, it comes with a <code>503</code>, here while the
+Manage UI and the Manage API are in planned maintenance.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../quotas-and-limits/" class="btn btn-neutral float-left" title="Quotas and limits"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../id-overview/" class="btn btn-neutral float-right" title="Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Copyright &copy; 2025-2026 <a href="https://www.conplement.de/twinsphere" taget="_blank">conplement AG</a></p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../quotas-and-limits/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../id-overview/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/tabs.js"></script>
+      <script src="../search/main.js"></script>
+      <script src="../js/open_in_new_tab.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

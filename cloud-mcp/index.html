@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://docs.aas.conplement.cloud/cloud-mcp/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>AI Agents (MCP) - Documentation of twinsphere Suite by conplement AG</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "AI Agents (MCP)";
+        var mkdocs_page_input_path = "cloud-mcp.md";
+        var mkdocs_page_url = "/cloud-mcp/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="..">
+          <img src="../img/twinsphere-logo.png" class="logo" alt="Logo"/>
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../contact/">Contact us</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../status/">Status</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quotas-and-limits/">Quotas and limits</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../error-codes/">Error codes</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">twinsphere ID</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../id-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Users</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../id-registration/">Registration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../id-login/">Login</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../id-password-reset/">Password reset</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../id-service-accounts/">Service accounts</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Management</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-ui/">Manage UI</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-api/">Manage API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-roles/">Roles</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-licensing/">Licensing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-resolver/">ID Resolver</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cloud</span></p>
+              <ul class="current">
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-documentation/">API Documentation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Proprietary Features</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-proprietary-features/">Overview</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-events/">Events</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-search/">Search</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-push-service/">Push Service</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-bnac-fulfillment/">SAP BNAC Fulfillment Service</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-semantic-connector/">Semantic Connector</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-vdi2770-connector/">VDI 2770 Connector</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-dcc-connector/">DCC Connector</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-file-filter-queries/">File Filter Queries</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-statistics/">Statistics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-abac/">ABAC (Attribute Based Access Control)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-auth/">Authentication</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-ip-allowlist/">IP Allowlist</a>
+                  </li>
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">AI Agents (MCP)</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#connection-details">Connection details</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#what-agents-can-do">What agents can do</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#access">Access</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#authentication">Authentication</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#users">Users</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#service-accounts">Service accounts</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#set-up-your-ai-agent">Set up your AI agent</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#claude-claudeai-claude-desktop">Claude (claude.ai, Claude Desktop)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#claude-code">Claude Code</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#visual-studio-code-github-copilot">Visual Studio Code (GitHub Copilot)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#cursor">Cursor</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#limits">Limits</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ip-allowlist">IP allowlist</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-client-generation/">Client Generation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-release-notes/">Release Notes</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Studio</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-general-features/">General Features</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-statistics/">Statistics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-catalogue/">Catalogue</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-twin-builder/">Twin Builder</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-release-notes/">Release Notes</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Viewer</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../viewer-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../viewer-features/">Features</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../viewer-release-notes/">Release Notes</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Development libraries (DevKit)</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-submodels/">Supported Submodels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-validation/">Validation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-versioning/">Versioning</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-release_notes/">Release Notes DevKit</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-rulebook-release_notes/">Release Notes Rulebook</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-experimental-release_notes/">Release Notes Experimental</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Validator</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../twinfix-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../twinfix-release_notes/">Release Notes</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tips & Tricks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tips-common-validation-errors/">Common Validation Errors</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Documentation of twinsphere Suite by conplement AG</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Cloud</li>
+      <li class="breadcrumb-item active">AI Agents (MCP)</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="ai-agents-mcp">AI Agents (MCP)</h1>
+<p>Your tenant offers a <a href="https://modelcontextprotocol.io">Model Context Protocol (MCP)&nbsp;⧉</a> server. AI agents such as Claude,
+GitHub Copilot in Visual Studio Code or Cursor connect to it and look up the digital twins you have access to, so you
+can ask questions about your twins in plain language without knowing the AAS API.</p>
+<p>The MCP server only reads. Agents see exactly the twins and data you can read through the API, and they cannot
+change anything.</p>
+<h2 id="connection-details">Connection details</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MCP URL</td>
+<td><code>https://{twinsphereTenantURL}/mcp</code></td>
+</tr>
+<tr>
+<td>Transport</td>
+<td>Streamable HTTP</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>OAuth 2.0 with twinsphere ID, see <a href="#authentication">below</a></td>
+</tr>
+</tbody>
+</table>
+<p>You find the MCP URL and the client ID of your tenant in the <a href="../management-ui/">Manage UI</a>: open your tenant, the
+<strong>AI agents</strong> section on the overview shows both with a copy button.</p>
+<h2 id="what-agents-can-do">What agents can do</h2>
+<p>Agents use two tools that speak about <strong>twins</strong> and their <strong>aspects</strong> rather than shells, submodels and elements:</p>
+<ul>
+<li><code>twins_find</code> finds twins by the content of an ID link or QR code, an asset ID, the name, a serial number, a part or
+  order number, or any other value in the twin's data.</li>
+<li><code>twins_get</code> gives an overview of one twin: how it is identified, whether it describes a product type or a single
+  instance, its identity data such as manufacturer and serial number, and which aspects it has: identity, technical
+  data, documents, contacts, structure and carbon footprint.</li>
+</ul>
+<p>Ask in plain language, for example:</p>
+<ul>
+<li>"Which twins have the serial number SN-4711?"</li>
+<li>"What is this twin? <code>https://id.example.com/sn/4711</code>"</li>
+<li>"Who is the manufacturer of the twin named Pump-01, and does it have a carbon footprint?"</li>
+</ul>
+<p>The agent picks the tool and its parameters on its own; the server describes both to it.</p>
+<h2 id="access">Access</h2>
+<p>Agents read what you can read. Users and service accounts with a <a href="../management-roles/">role</a> that lets them read
+all data of the tenant (Tenant Global Reader or higher) can search in every way listed above. If your access comes
+only from <a href="../cloud-abac/">access policies</a>, agents find twins only by their exact ID, global asset ID or name, among
+those your policies let you read. A search by serial number, part number, order code or other data then answers with
+an error that says a read role is needed.</p>
+<h2 id="authentication">Authentication</h2>
+<p>The MCP server accepts only access tokens issued for it. Tokens for the tenant API do not work on the MCP server,
+and MCP tokens do not work on the tenant API. The API key of the tenant is not accepted.</p>
+<h3 id="users">Users</h3>
+<p>AI agents that support OAuth sign you in with twinsphere ID when you add the server. They find the sign-in on
+their own from the MCP URL. Because twinsphere ID does not register clients on the fly, the agent asks for a client
+ID: enter the <strong>client ID</strong> shown in the Manage UI. Leave the client secret empty.</p>
+<h3 id="service-accounts">Service accounts</h3>
+<p>Your own agents and automations use a <a href="../id-service-accounts/">service account</a> and the client credentials flow,
+with this scope:</p>
+<pre class="highlight"><code class="language-text">https://{twinsphereTenantURL}/mcp/.default</code></pre>
+<p>The service account response of the <a href="../management-api/">Management API</a> lists this scope for every tenant as
+service type <code>CloudTenantMcp</code>. Send the token as <code>Authorization: Bearer &lt;token&gt;</code> with every request to the MCP URL.
+Tokens expire after about an hour, so request a new one in time, or let your MCP or OAuth library do it.</p>
+<h2 id="set-up-your-ai-agent">Set up your AI agent</h2>
+<p>The steps below cover Claude, Claude Code, Visual Studio Code and Cursor. Microsoft Copilot Studio is not supported
+yet. Replace <code>{mcpUrl}</code> and <code>{clientId}</code> with the values from the Manage UI.</p>
+<h3 id="claude-claudeai-claude-desktop">Claude (claude.ai, Claude Desktop)</h3>
+<ol>
+<li>Open <strong>Settings &gt; Connectors</strong> and click <strong>Add custom connector</strong>. In a Team or Enterprise plan, an owner adds
+   the connector for the organization.</li>
+<li>Enter a name, for example <code>twinsphere</code>, and the MCP URL <code>{mcpUrl}</code>.</li>
+<li>Open <strong>Advanced settings</strong> and enter <code>{clientId}</code> as <strong>OAuth Client ID</strong>. Leave <strong>OAuth Client Secret</strong> empty.</li>
+<li>Click <strong>Add</strong>, then <strong>Connect</strong>, and sign in with twinsphere ID.</li>
+</ol>
+<h3 id="claude-code">Claude Code</h3>
+<pre class="highlight"><code class="language-bash">claude mcp add --transport http twinsphere {mcpUrl} --client-id {clientId}</code></pre>
+<p>Start Claude Code, run <code>/mcp</code>, select <code>twinsphere</code> and sign in with twinsphere ID. Ask in plain language, for example
+"Which twins have the serial number SN-4711?", or name a tool to call it directly, for example "Call twins_get for
+this twin".</p>
+<h3 id="visual-studio-code-github-copilot">Visual Studio Code (GitHub Copilot)</h3>
+<p>Add the server to <code>.vscode/mcp.json</code> in your workspace. To use it in every workspace, add it to your user
+configuration instead: run <strong>MCP: Open User Configuration</strong> from the command palette. The file looks like this:</p>
+<pre class="highlight"><code class="language-json">{
+  "servers": {
+    "twinsphere": {
+      "type": "http",
+      "url": "https://{twinsphereTenantURL}/mcp"
+    }
+  }
+}</code></pre>
+<p>The client ID does not go into the file, VS Code asks for it when it connects.</p>
+<p>Click <strong>Start</strong> above the server. VS Code asks for a client ID: enter <code>{clientId}</code>. It then asks for a client
+secret: leave it empty and press Enter. VS Code opens the sign-in page in your browser, where you sign in with
+twinsphere ID. The tools are available in Copilot Chat in agent mode. Small models sometimes fail to call them; if
+the agent does not use the tools, pick a larger model or select only <code>twinsphere</code> in the tool picker.</p>
+<h3 id="cursor">Cursor</h3>
+<p>Add the server to <code>.cursor/mcp.json</code> in your project, or to <code>~/.cursor/mcp.json</code>:</p>
+<pre class="highlight"><code class="language-json">{
+  "mcpServers": {
+    "twinsphere": {
+      "url": "{mcpUrl}",
+      "auth": {
+        "CLIENT_ID": "{clientId}"
+      }
+    }
+  }
+}</code></pre>
+<p>Open <strong>Settings &gt; MCP</strong>, click <strong>Connect</strong> next to <code>twinsphere</code> and sign in with twinsphere ID.</p>
+<h2 id="limits">Limits</h2>
+<p>Agents tend to call tools in quick succession. Each user and service account can make up to 30 requests in a burst
+and about one request every two seconds after that. Every request to the MCP URL counts, including the listing of
+the tools. Further requests are answered with <code>429 Too Many Requests</code> and a <code>Retry-After</code> header that says when to
+try again.</p>
+<h2 id="ip-allowlist">IP allowlist</h2>
+<p>If your tenant has an <a href="../cloud-ip-allowlist/">IP allowlist</a>, it applies to the MCP server as well. Desktop and
+command line agents such as Claude Code, VS Code and Cursor call from your own network. Agents that run in their
+vendor's cloud call from the vendor's addresses, which you need to add to the allowlist. For claude.ai these are
+<code>160.79.104.0/21</code> and <code>153.61.208.0/20</code>, see
+<a href="https://docs.anthropic.com/en/api/ip-addresses">Anthropic's IP addresses&nbsp;⧉</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../cloud-ip-allowlist/" class="btn btn-neutral float-left" title="IP Allowlist"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../cloud-client-generation/" class="btn btn-neutral float-right" title="Client Generation">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Copyright &copy; 2025-2026 <a href="https://www.conplement.de/twinsphere" taget="_blank">conplement AG</a></p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../cloud-ip-allowlist/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../cloud-client-generation/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/tabs.js"></script>
+      <script src="../search/main.js"></script>
+      <script src="../js/open_in_new_tab.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

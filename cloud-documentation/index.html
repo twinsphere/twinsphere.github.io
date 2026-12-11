@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="canonical" href="https://docs.aas.conplement.cloud/cloud-documentation/" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>API Documentation - Documentation of twinsphere Suite by conplement AG</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../css/extra.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "API Documentation";
+        var mkdocs_page_input_path = "cloud-documentation.md";
+        var mkdocs_page_url = "/cloud-documentation/";
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="..">
+          <img src="../img/twinsphere-logo.png" class="logo" alt="Logo"/>
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Home</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../contact/">Contact us</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../status/">Status</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../quotas-and-limits/">Quotas and limits</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../error-codes/">Error codes</a>
+                </li>
+              </ul>
+              <p class="caption"><span class="caption-text">twinsphere ID</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../id-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Users</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../id-registration/">Registration</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../id-login/">Login</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../id-password-reset/">Password reset</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../id-service-accounts/">Service accounts</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Management</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-ui/">Manage UI</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-api/">Manage API</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-roles/">Roles</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-licensing/">Licensing</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../management-resolver/">ID Resolver</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Cloud</span></p>
+              <ul class="current">
+                  <li class="toctree-l1 current"><a class="reference internal current" href="#">API Documentation</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#api-versioning">API Versioning</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#api-base-and-documents">API Base and Documents</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#idta-profiles">IDTA Profiles</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#deviations-and-extensions">Deviations and Extensions</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#discovery">Discovery</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#implicit-discovery">Implicit Discovery</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#standard-explicit-discovery">Standard ("Explicit") Discovery</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#shell-registry">Shell Registry</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#implicit-shell-registry">Implicit Shell Registry</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#standard-explicit-shell-registry">Standard ("Explicit") Shell Registry</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#submodel-registry">Submodel Registry</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#implicit-submodel-registry">Implicit Submodel Registry</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#standard-explicit-submodel-registry">Standard ("Explicit") Submodel Registry</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#shell-repository">Shell Repository</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#enhanced-get-shells">Enhanced GET /shells</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#submodel-repository">Submodel Repository</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#enhanced-get-submodels">Enhanced GET /submodels</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#concept-description-repository">Concept Description Repository</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#file-repository">File Repository</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#twinsphere-file-paths">twinsphere File Paths</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#usage-of-file-api">Usage of File API</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#adaption-of-standard-operations">Adaption of standard operations</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#import">Import</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#serialization">Serialization</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#serialization_1">/serialization</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#file-inclusion-in-aasx-packages">File Inclusion in AASX Packages</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#which-files-are-included">Which files are included</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#external-links-vs-twinsphere-file-paths">External links vs twinsphere file paths</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#access-restricted-files-abac">Access-restricted files (ABAC)</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#serialization-modifiers">Serialization Modifiers</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#query-language">Query Language</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#supported-fields">Supported Fields</a>
+        <ul>
+    <li class="toctree-l4"><a class="reference internal" href="#submodel-fields-sm">Submodel Fields ($sm)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#submodel-element-fields-sme">Submodel Element Fields ($sme)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#shell-fields-aas">Shell Fields ($aas)</a>
+    </li>
+    <li class="toctree-l4"><a class="reference internal" href="#twinsphere-extensions">twinsphere Extensions</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#error-handling">Error Handling</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pagination">Pagination</a>
+    </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" >Proprietary Features</a>
+    <ul>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-proprietary-features/">Overview</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-events/">Events</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-search/">Search</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-push-service/">Push Service</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-bnac-fulfillment/">SAP BNAC Fulfillment Service</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-semantic-connector/">Semantic Connector</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-vdi2770-connector/">VDI 2770 Connector</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-dcc-connector/">DCC Connector</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-file-filter-queries/">File Filter Queries</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-statistics/">Statistics</a>
+                </li>
+                <li class="toctree-l2"><a class="reference internal" href="../cloud-abac/">ABAC (Attribute Based Access Control)</a>
+                </li>
+    </ul>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-auth/">Authentication</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-ip-allowlist/">IP Allowlist</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-mcp/">AI Agents (MCP)</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-client-generation/">Client Generation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../cloud-release-notes/">Release Notes</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Studio</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-general-features/">General Features</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-statistics/">Statistics</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-catalogue/">Catalogue</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-twin-builder/">Twin Builder</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../studio-release-notes/">Release Notes</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Viewer</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../viewer-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../viewer-features/">Features</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../viewer-release-notes/">Release Notes</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Development libraries (DevKit)</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-submodels/">Supported Submodels</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-validation/">Validation</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-versioning/">Versioning</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-release_notes/">Release Notes DevKit</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-rulebook-release_notes/">Release Notes Rulebook</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../typed-aas-metamodels-experimental-release_notes/">Release Notes Experimental</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Validator</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../twinfix-overview/">Overview</a>
+                  </li>
+                  <li class="toctree-l1"><a class="reference internal" href="../twinfix-release_notes/">Release Notes</a>
+                  </li>
+              </ul>
+              <p class="caption"><span class="caption-text">Tips & Tricks</span></p>
+              <ul>
+                  <li class="toctree-l1"><a class="reference internal" href="../tips-common-validation-errors/">Common Validation Errors</a>
+                  </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">Documentation of twinsphere Suite by conplement AG</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+          <li class="breadcrumb-item">Cloud</li>
+      <li class="breadcrumb-item active">API Documentation</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="api-documentation">API Documentation</h1>
+<p>This documentation complements the <a href="https://conplement.cloud.twinsphere.io/twin/swagger/index.html">Swagger UI of our
+API</a> and contains additional information and
+background to the endpoints.</p>
+<h2 id="api-versioning">API Versioning</h2>
+<p>twinsphere supports API versions <code>v3</code>, <code>v3.0</code>, and <code>v3.1</code>. All three route to the same implementation
+and are functionally identical. Clients should prefer <code>v3</code> in their base URL — this always points to the
+latest supported minor version.</p>
+<h2 id="api-base-and-documents">API Base and Documents</h2>
+<p>The Twin API (the AAS repository, registry, discovery and query endpoints) is served under the base
+<code>https://{twinsphereTenantURL}/twin/api/v3</code>, a registry or discovery instance under
+<code>https://{twinsphereTenantURL}/twin/{instance}/api/v3</code>.
+The proprietary Sphere API is served under <code>https://{twinsphereTenantURL}/sphere/api/v1</code>. It holds the twinsphere
+features that are not part of the IDTA API, for example the <a href="#file-repository">file repository</a>, the
+<a href="#import">AASX import</a> and the <a href="../cloud-search/">search</a>. <a href="../cloud-proprietary-features/">Proprietary Features</a> lists
+them all, together with the extensions the Twin API offers beyond IDTA, such as the implicit registries.</p>
+<p>Paths that start with <code>/twin</code> or <code>/sphere</code> are relative to the tenant URL. All other paths in this documentation
+are relative to the base their section describes, for example <code>GET /shells</code> stands for
+<code>GET https://{twinsphereTenantURL}/twin/api/v3/shells</code>, and <code>GET /bulk/status/{handleId}</code> of a standard registry for
+<code>GET https://{twinsphereTenantURL}/twin/{instance}/api/v3/bulk/status/{handleId}</code>.</p>
+<p>Each API has an OpenAPI document next to its base, and a second one for code generators (see
+<a href="../cloud-client-generation/">Client Generation</a>):</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Document</th>
+<th>Document for client generators</th>
+<th>Swagger UI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Twin API</td>
+<td><code>/twin/api/v3/openapi.json</code></td>
+<td><code>/twin/api/v3/openapi-codegen.json</code></td>
+<td><code>/twin/swagger/index.html</code></td>
+</tr>
+<tr>
+<td>Sphere API</td>
+<td><code>/sphere/api/v1/openapi.json</code></td>
+<td><code>/sphere/api/v1/openapi-codegen.json</code></td>
+<td><code>/sphere/swagger/index.html</code></td>
+</tr>
+</tbody>
+</table>
+<p>The Twin document describes the repository base and the instance bases and names <code>/twin</code> as its server.
+<code>GET /twin/api/v3/description</code> and the description of each instance point to it with <code>Link</code> headers
+(<a href="https://www.rfc-editor.org/rfc/rfc8631">RFC 8631&nbsp;⧉</a>): <code>rel="service-desc"</code> for the document, <code>rel="service-doc"</code> for
+the Swagger UI.</p>
+<h2 id="idta-profiles">IDTA Profiles</h2>
+<p>The Twin API implements the service profiles (SSP) of the IDTA specification
+<a href="https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.1.3/http-rest-api/service-specifications-and-profiles.html">Part 2 (v3.1.3)&nbsp;⧉</a>.
+<code>GET /twin/api/v3/description</code> lists the profiles of the repository base, and
+<code>GET /twin/{instance}/api/v3/description</code> those of a registry or discovery instance.</p>
+<p>The profiles of the repository base, with their SSP numbers in parentheses (for example, Read (002) is SSP-002):</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Profiles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AAS Repository</td>
+<td>Full (001), Read (002), Query (003)</td>
+</tr>
+<tr>
+<td>Submodel Repository</td>
+<td>Full (001), Read (002), Template (003), Template Read (004), Query (005)</td>
+</tr>
+<tr>
+<td>Concept Description Repository</td>
+<td>Full (001)</td>
+</tr>
+<tr>
+<td>AAS Registry (implicit)</td>
+<td>Read (002), Minimal Read (005)</td>
+</tr>
+<tr>
+<td>Submodel Registry (implicit)</td>
+<td>Read (002)</td>
+</tr>
+<tr>
+<td>Discovery (implicit)</td>
+<td>Read (002)</td>
+</tr>
+</tbody>
+</table>
+<p>The profiles of an instance base:</p>
+<table>
+<thead>
+<tr>
+<th>Service</th>
+<th>Profiles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AAS Registry</td>
+<td>Full (001), Read (002), Bulk (003), Minimal Read (005)</td>
+</tr>
+<tr>
+<td>Submodel Registry</td>
+<td>Full (001), Read (002), Bulk (003)</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>Full (001), Read (002)</td>
+</tr>
+</tbody>
+</table>
+<p>The Twin API serves every operation of the profiles it declares. The few operations twinsphere does not support yet
+return <code>501 Not Implemented</code>, the status IDTA defines for functionality a server does not support:</p>
+<ul>
+<li>the invocation of an Operation (<code>…/invoke</code>, <code>…/invoke-async</code>, <code>…/operation-status/…</code>, <code>…/operation-results/…</code>)</li>
+<li>the <code>PATCH</code> operations, also through a shell: <code>PATCH /submodels/{submodelIdentifier}</code> and
+  <code>PATCH …/submodel-elements/{idShortPath}</code>, each also with <code>/$metadata</code> and <code>/$value</code></li>
+</ul>
+<p>The queries of concept descriptions and descriptors (<code>POST /query/concept-descriptions</code>, <code>/query/shell-descriptors</code>,
+<code>/query/submodel-descriptors</code>) return <code>501 Not Implemented</code> as well, so their query profiles are not declared yet.</p>
+<h3 id="deviations-and-extensions">Deviations and Extensions</h3>
+<p>Where the Twin API knowingly behaves differently from the IDTA specification, its OpenAPI document marks the operation,
+response or parameter with <code>x-twinsphere-deviation</code> and gives the reason. What it offers in addition to IDTA, for example
+the <code>assetKind</code> filter of <code>GET /shells</code>, is marked with <code>x-twinsphere-extension</code>. The Swagger UI shows both below the
+operation.</p>
+<hr />
+<h2 id="discovery">Discovery</h2>
+<h3 id="implicit-discovery">Implicit Discovery</h3>
+<p>We have introduced a <strong>proprietary comfort feature</strong> that allows asset links to be retrieved without or in addition to
+an existing "standard" discovery. Our Implicit Discovery works directly on the tenant's existing asset administration
+shell repository data and creates shell descriptors on-the-fly when called.</p>
+<p>The advantage of this feature is that all shells of your shell repository are hereby discoverable by default - without
+the need of explicitly entering lookup data into a discovery. The limitation of it is that only those "local shell" are
+discoverable and the quantity cannot be restricted or extended to shells of further (external) repositories. For
+distributed scenarios you need to use a standard discovery.</p>
+<p>The endpoints of our implicit discovery feature match IDTA's read service profile SSP-002 of the Discovery Service
+Specification and are located at the top level of our api path:</p>
+<blockquote>
+<p>https://<em>{twinsphereTenantURL}</em>/twin/api/<em>{api_version}</em>/lookup/shellsByAssetLink</p>
+</blockquote>
+<p>Access follows your <a href="../cloud-abac/">ABAC</a> policies: a caller only finds the shells they may read.</p>
+<h3 id="standard-explicit-discovery">Standard ("Explicit") Discovery</h3>
+<p>Of course twinsphere also offers the official discovery service as specified. It is even possible to have multiple
+instances of discoveries with different sets of shell descriptors within one tenant.</p>
+<p>All endpoints of our discovery feature match IDTA's full service profile SSP-001 of the Discovery Service Specification
+and are separated under a freely definable instance name:</p>
+<blockquote>
+<p>https://<em>{twinsphereTenantURL}</em>/twin/<strong><em>{instance}</em></strong>/api/<em>{api_version}</em>/lookup/shellsByAssetLink</p>
+</blockquote>
+<p>In order to obtain a new discovery instance please contact our <a href="../contact/">support team</a>.</p>
+<div class="admonition attention">
+<p class="admonition-title">Deprecation of GET /lookup/shells</p>
+<p>The previous <code>GET /lookup/shells</code> endpoint (query-parameter based) is deprecated and will
+be removed in a future release. Please migrate to <code>POST /lookup/shellsByAssetLink</code>.</p>
+</div>
+<hr />
+<h2 id="shell-registry">Shell Registry</h2>
+<h3 id="implicit-shell-registry">Implicit Shell Registry</h3>
+<p>We have introduced a <strong>proprietary comfort feature</strong> that allows shell descriptors to be retrieved without or in
+addition to an existing "standard" shell registry. Our Implicit Shell Registry works directly on the tenant's existing
+asset administration shell repository data and creates basic shell descriptors on-the-fly when called.</p>
+<p>The advantage of this feature is that all shells of your shell repository are hereby registered by default - without the
+need of explicitly entering descriptors into a registry. The limitation of it is that only local shells are retrievable
+and their quantity cannot be restricted or extended to shells of further (external) repositories. For distributed
+scenarios you need to use a standard registry.</p>
+<p>You might think: What a pointless feature - after all, you are asking a twinsphere tenant where a shell is located that
+is hosted by this very tenant. So the answer you'll get will always be "The shell is here with me!". However, the
+advantage of this approach lies in simple client-centered use cases, where clients are able to follow the standard call
+procedure (Discovery =&gt; Registry =&gt; Shell =&gt; Submodel) without you having to deal with shell registrations.</p>
+<p>The endpoints of our Implicit Shell Registry feature correspond to the IDTA read service profile SSP-002 of the
+Asset Administration Shell Registry Service Specification and are located at the top level of our api path:</p>
+<blockquote>
+<p>https://<em>{twinsphereTenantURL}</em>/twin/api/<em>{api_version}</em>/shell-descriptors</p>
+</blockquote>
+<p>Access follows your <a href="../cloud-abac/">ABAC</a> policies: a caller only finds the shells they may read.</p>
+<h3 id="standard-explicit-shell-registry">Standard ("Explicit") Shell Registry</h3>
+<p>Of course twinsphere also offers the official Asset Administration Shell Registry service as specified. It is even
+possible to have multiple instances of registries with different sets of shell descriptors within one tenant.</p>
+<p>All endpoints of our registry feature correspond to the IDTA full service profile SSP-001 and the bulk profile SSP-003
+of the Asset Administration Shell Registry Service Specification and are separated under a freely definable instance
+name:</p>
+<blockquote>
+<p>https://<em>{twinsphereTenantURL}</em>/twin/<strong><em>{instance}</em></strong>/api/<em>{api_version}</em>/shell-descriptors</p>
+</blockquote>
+<p>In order to obtain such a new registry instance please contact our <a href="../contact/">support team</a>.</p>
+<hr />
+<h2 id="submodel-registry">Submodel Registry</h2>
+<h3 id="implicit-submodel-registry">Implicit Submodel Registry</h3>
+<p>We have introduced a <strong>proprietary comfort feature</strong> that allows submodel descriptors to be retrieved without or in
+addition to an existing "standard" submodel registry. Our Implicit Submodel Registry works directly on the tenant's
+existing submodel repository data and creates basic submodel descriptors on-the-fly when called.</p>
+<p>The advantages and limitations of this feature are analogous to those of our Implicit Shell Registry. Please refer
+there.</p>
+<p>The endpoints of our Implicit Submodel Registry feature correspond to the IDTA read service profile SSP-002 of the
+Submodel Registry Service Specification and are located at the top level of our api path:</p>
+<blockquote>
+<p>https://<em>{twinsphereTenantURL}</em>/twin/api/<em>{api_version}</em>/submodel-descriptors</p>
+</blockquote>
+<p>Access follows your <a href="../cloud-abac/">ABAC</a> policies: a caller only finds the submodels they may read.</p>
+<h3 id="standard-explicit-submodel-registry">Standard ("Explicit") Submodel Registry</h3>
+<p>twinsphere also offers the official Submodel Registry service as specified. Use it to register submodels from any
+source, including submodels hosted outside of twinsphere.</p>
+<p>All endpoints correspond to the IDTA full service profile SSP-001 and the bulk profile SSP-003 of the Submodel Registry
+Service Specification. They are located under the same instance name as your
+<a href="#standard-explicit-shell-registry">Standard Shell Registry</a>:</p>
+<blockquote>
+<p>https://<em>{twinsphereTenantURL}</em>/twin/<strong><em>{instance}</em></strong>/api/<em>{api_version}</em>/submodel-descriptors</p>
+</blockquote>
+<p>The submodel registry is independent of the shell registry: submodel descriptors are not copied into or from the
+<code>submodelDescriptors</code> of a shell descriptor.</p>
+<p>In order to obtain a new registry instance please contact our <a href="../contact/">support team</a>.</p>
+<hr />
+<h2 id="shell-repository">Shell Repository</h2>
+<h3 id="enhanced-get-shells">Enhanced GET /shells</h3>
+<p>In addition to the official definition, <code>GET /shells</code> takes the optional query parameter <code>assetKind</code> (<code>Type</code>,
+<code>Instance</code>, <code>Role</code> or <code>NotApplicable</code>).</p>
+<hr />
+<h2 id="submodel-repository">Submodel Repository</h2>
+<h3 id="enhanced-get-submodels">Enhanced GET /submodels</h3>
+<p>In addition to the official definition, <code>GET /submodels</code> takes the optional query parameter <code>kind</code> (<code>Instance</code> or
+<code>Template</code>).</p>
+<hr />
+<h2 id="concept-description-repository">Concept Description Repository</h2>
+<p>The repository implements the IDTA profile Full. Unlike IDTA, <code>GET /concept-descriptions/{cdIdentifier}</code> returns a
+page whose <code>result</code> holds the concept description, kept for compatibility with existing clients:</p>
+<pre class="highlight"><code class="language-json">{
+  "paging_metadata": { "cursor": "" },
+  "result": [
+    { "id": "https://company.com/ids/cd/manufacturer-name", "modelType": "ConceptDescription" }
+  ]
+}</code></pre>
+<p>The OpenAPI document records this as a deviation. <code>POST /query/concept-descriptions</code> returns <code>501 Not Implemented</code>.</p>
+<hr />
+<h2 id="file-repository">File Repository</h2>
+<p>twinsphere is self-sufficiently capable of hosting and managing files and documents to be referenced from any submodel
+within your tenant.</p>
+<h3 id="twinsphere-file-paths">twinsphere File Paths</h3>
+<p>The key concept behind the file repository are so called 'twinsphere file paths' (tfp). This feature enables clients to
+reuse and share files between shells and submodels, eliminating the need to upload the same files multiple times.</p>
+<p>A tfp follows a fixed format/pattern, for example:
+<code>file:/dHdpbnNwaGVyZS1maWxl/cp/18ef5516-618b-4a97-ac4b-d47f5d5ee823/thumbnail.jpg</code>. It follows the file URI scheme (as
+requested by the specifications in advance to v3.1) and consists of a static part, the tenant name, a unique documentId,
+and a file name.</p>
+<p>This tfp cannot be generated by the client. It is created by twinsphere when uploading a file to the repository (see
+<a href="#usage-of-file-api">Usage</a> below) and should be (re)used in submodels when referencing a file resources.</p>
+<div class="admonition note">
+<p class="admonition-title">Please notice</p>
+<p>A tfp is only valid in the context of a single tenant and is not reachable from outside this context.</p>
+</div>
+<h3 id="usage-of-file-api">Usage of File API</h3>
+<p>twinsphere's file repository is accessible via the "files" endpoints at
+<code>https://{twinsphereTenantURL}/sphere/api/v1/files…</code></p>
+<p>Once a file has been uploaded to the file repository it can be referenced by shells (as thumbnail) or submodels (as
+attachment) using its corresponding tfp.</p>
+<p>We recommend the following procedure:</p>
+<ol>
+<li><code>POST /files</code> to upload a document, tfp is returned</li>
+<li>Remember the tfp and use it as File.value in submodels as required</li>
+</ol>
+<div class="admonition note">
+<p class="admonition-title">Please notice</p>
+<p>There is currently no way to search for a tfp in the file repository, as no metadata about the file
+is stored apart from the file name - and this may not be unique in the repository.</p>
+</div>
+<p>Replacing an existing file by <code>PUT /files</code> will replace the files content while keeping its filename and tfp. So all
+reference stay valid and now point to the new content.</p>
+<p>To remove a file physically from the repository, you have to use the <code>DELETE /files</code> interface. Please be aware that
+there is no check for existing references, so you may create invalid reference by deleting a file.</p>
+<p>You can attach meta information to a twinsphere file at
+<code>https://{twinsphereTenantURL}/sphere/api/v1/files/{tfp}/metadata</code> endpoint.</p>
+<pre class="highlight"><code class="language-json">{
+  "displayName": "Document Display Name",
+  "classification": "01-01",
+  "attributes": [
+    { "key": "external-id", "value": "1" },
+    { "key": "country", "value": "germany" },
+    { "key": "priority", "value": "important" }
+  ]
+}</code></pre>
+<ul>
+<li><strong>displayName</strong>: Custom name for the file.</li>
+<li><strong>classification</strong>: Must be a valid class ID as defined in <strong>VDI 2770</strong>.</li>
+<li><strong>Attributes</strong>: Custom key–value metadata. Both <code>key</code> and <code>value</code> are converted to <strong>lower case</strong> before they are
+  stored, so <code>"Country"</code>/<code>"Germany"</code> is returned as <code>"country"</code>/<code>"germany"</code> on every later read. <code>displayName</code> and
+  <code>classification</code> are stored unchanged. <a href="../cloud-abac/#files">Security attributes</a> are the exception: only their
+  <code>twinsphere.io/security-attribute/</code> prefix is converted to lower case, the rest of the key and the value keep
+  their case.</li>
+<li><strong>Attributes Limit</strong>: Up to 50 attributes per file.</li>
+<li><strong>Attribute Size</strong>: Keys and values can each be up to 2048 characters.</li>
+</ul>
+<p>Storing attributes in one canonical form keeps everything that compares them in agreement:
+<a href="../cloud-file-filter-queries/">file filter queries</a> normalize the requested attributes the same way, and file
+security attributes are still recognized by their <code>twinsphere.io/security-attribute/</code> key prefix if it was written in
+mixed case — otherwise they would silently be stored as ordinary metadata and leave the file unprotected.</p>
+<div class="admonition attention">
+<p class="admonition-title">Please notice</p>
+<p>Keys must be unique per file <strong>after</strong> the conversion, so <code>Country</code> and <code>country</code> in the same request are
+rejected with <code>400 Bad Request</code>. Security attributes keep their case, so a policy matches a file exactly like it
+matches the Shell or Submodel the file belongs to.</p>
+</div>
+<h3 id="adaption-of-standard-operations">Adaption of standard operations</h3>
+<p>The introduction of our file repository made it necessary to adapt the behavior of standard operations working with
+files:</p>
+<ul>
+<li><code>DELETE /attachment</code> and <code>DELETE /thumbnail</code><ul>
+<li>Only removes file references from SM/AAS.</li>
+<li>Deletion of file itself is only possible via <code>DELETE /files</code> (see above)</li>
+</ul>
+</li>
+<li><code>PUT /attachment</code> and <code>PUT /thumbnail</code><ul>
+<li>Uploads new file to repo and updates this single reference with new twinsphere File Path.</li>
+<li>Former file stays unchanged, still exists on file repo and its twinsphere File Path is still valid.</li>
+<li>All other references to the former file stay untouched.</li>
+</ul>
+</li>
+<li><code>GET /serialization</code> for AASX packages<ul>
+<li>Packs all referenced files of resolvable tfps (file exists in tenant's file repository) and ignores invalid
+twinsphere File Paths (non-existing files)</li>
+</ul>
+</li>
+</ul>
+<p>Implications of this adapted behavior:</p>
+<ul>
+<li>If you (re-)upload a thumbnail or attachment via standard endpoints all referencing shells/submodels which used the
+  previous file must be updated as well to use the updated file.</li>
+<li>A better way to update all references of an old file is to reupload the file via PUT /files. Its filename cannot be
+  changed in this way though.</li>
+<li>If you update the thumbnail or attachment file value/path entry in the metamodel to something that does not resemble a
+  twinsphere file path (e.g., <code>file:/aasx/file/thumbnail.jpg</code>), the download of the file will no longer work.</li>
+<li>If you update references to a file in a single submodel element (with "PUT attachment" or "PUT thumbnail"), all other
+  references will still be valid but are not updated and point to the former file.</li>
+</ul>
+<hr />
+<h2 id="import">Import</h2>
+<p>An AASX package is uploaded with <code>POST /sphere/api/v1/import</code>. Its shell, submodels and concept descriptions are
+created, or replace the existing ones with the same identifier. Only the first shell of the package is imported;
+further shells are ignored. Access rights and quotas are checked before anything is stored. After that, each shell,
+submodel and concept description is stored on its own, so an error during the import can leave part of the package
+behind.</p>
+<p>A package is considered valid if:</p>
+<ul>
+<li>Successful validation</li>
+<li>Exactly one shell</li>
+<li>Other elements are optional</li>
+</ul>
+<p>If a thumbnail is required, an asset thumbnail must be provided. Package thumbnails are ignored.</p>
+<p>Currently, there is a limitation in "[Content_Types].xml". All paths are case-sensitive and must exactly match the
+folder path within the package.</p>
+<hr />
+<h2 id="serialization">Serialization</h2>
+<h3 id="serialization_1">/serialization</h3>
+<p><code>GET /serialization</code> works as specified in
+<a href="https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.1.3/specification/interfaces.html#_serialization_interface_and_operations">part 2 of the AAS specification (v3.1.3)&nbsp;⧉</a>.
+This is our interpretation of some of the ambiguous points:</p>
+<ul>
+<li>The included concept descriptions are those that the submodel elements of the requested submodels refer to with
+  their <code>semanticId</code>.</li>
+<li>XML is the default. Any <code>Accept</code> value other than <code>application/json</code> or an AASX package type, including <code>*/*</code> or a
+  value with parameters such as <code>charset</code>, returns XML.</li>
+<li>The AASX package types <code>application/aas+zip</code>, <code>application/asset-administration-shell-package+xml</code> and
+  <code>application/asset-administration-shell-package+json</code> all return the same package, which stores the environment as
+  JSON in <code>/aasx/data.json</code>.</li>
+</ul>
+<!-- markdownlint-disable code-block-style -->
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>If you use the serialization in the Swagger UI there is one problem, you cannot set the accept header in the UI. You
+have to go down to the <code>Responses</code> section and there, in the <code>200</code> section, choose the accept header value from the
+drop down and send the request. Now you will get your correct serialized shell.</p>
+<p>As mentioned in <a href="https://github.com/swagger-api/swagger-ui/issues/9400">this issue on github&nbsp;⧉</a>, this is a Swagger UI
+/ OpenAPI problem and can not be fixed.</p>
+<p>As mentioned in <a href="https://github.com/swagger-api/swagger-ui/issues/5217">this issue on github&nbsp;⧉</a>, Swagger UI produces a
+corrupt File on using the Accept Header "<em>application/asset-administration-shell-package+json</em>". Using the API
+directly with for example Postman or CURL gives the correct File.</p>
+</div>
+<!-- markdownlint-enable code-block-style -->
+
+<h3 id="file-inclusion-in-aasx-packages">File Inclusion in AASX Packages</h3>
+<p>When requesting an AASX package, files referenced within the selected
+shells and submodels are automatically included in the package. There is no dedicated parameter to explicitly
+include or exclude files — inclusion is determined by the content of the selected AAS and submodels.</p>
+<h4 id="which-files-are-included">Which files are included</h4>
+<ul>
+<li><strong>Submodel File elements</strong> — All <code>File</code> submodel elements within the selected submodels that have a valid
+  twinsphere file path are resolved and included under <code>/aasx/suppl/</code> in the package, and their <code>value</code> points there.</li>
+<li><strong>Default thumbnails</strong> — The default thumbnail of each selected shell's <code>AssetInformation</code> is included the same way
+  if it has a valid twinsphere file path.</li>
+</ul>
+<h4 id="external-links-vs-twinsphere-file-paths">External links vs twinsphere file paths</h4>
+<ul>
+<li>File elements with a <strong>twinsphere file path</strong> (e.g., <code>file:/dHdpbnNwaGVyZS1maWxl/cp/18ef5516-618b-4a97-ac4b-d47f5d5ee823/image.jpg</code>)
+  are downloaded from blob storage and packed into the AASX.</li>
+<li>File elements with an <strong>external URL</strong> (e.g., <code>https://example.com/file.pdf</code>) are left as-is in the serialized
+  environment metadata. The referenced file is not downloaded or included in the package.</li>
+<li>A file that no longer exists is left out, and its File element loses its <code>value</code> and <code>contentType</code>; a default
+  thumbnail whose file no longer exists is removed.</li>
+<li>A path in the twinsphere file path format that is not valid for this tenant fails the request.</li>
+</ul>
+<h4 id="access-restricted-files-abac">Access-restricted files (ABAC)</h4>
+<p>When ABAC security is enabled, each file's security attributes are checked before inclusion. If the requesting user
+does not have sufficient permissions for a specific file:</p>
+<ul>
+<li>The original file is <strong>not</strong> included in the package.</li>
+<li>A placeholder file named <code>{original-filename}.access-restricted.txt</code> is included instead.</li>
+<li>The file element's <code>value</code> in the serialized environment points to the placeholder, and its <code>contentType</code> is set
+  to <code>text/plain</code>.</li>
+</ul>
+<p>Users with a role-based (RBAC) grant bypass file-level ABAC checks and receive all files.</p>
+<h3 id="serialization-modifiers">Serialization Modifiers</h3>
+<p>The modifiers <code>level</code> and <code>extent</code> and the content modifiers <code>$metadata</code>, <code>$value</code>, <code>$reference</code> and <code>$path</code> work as
+specified in
+<a href="https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.1.3/specification/interfaces-operation-parameters.html#SerializationModifier">part 2 of the AAS specification (v3.1.3)&nbsp;⧉</a>.
+This is our interpretation of some of the ambiguous points:</p>
+<ul>
+<li>
+<p><code>GET /submodels/$value</code> and <code>GET /submodels/{submodelIdentifier}/submodel-elements/$value</code> return a page whose
+  <code>result</code> holds one ValueOnly object per submodel or element; an element's object is keyed by its idShort, and
+  elements without a value are left out. IDTA describes <code>result</code> as a single object for the whole page, so the
+  OpenAPI document records the array as a deviation:</p>
+<pre class="highlight"><code class="language-json">{
+  "paging_metadata": { "cursor": "" },
+  "result": [
+    { "ManufacturerName": [ { "de": "Muster AG" }, { "en": "Muster Inc." } ] },
+    { "SerialNumber": "SN-0815" }
+  ]
+}</code></pre>
+</li>
+<li>
+<p><code>$value</code> and <code>$metadata</code> of a Capability or Operation return <code>400</code>.</p>
+</li>
+<li><code>$path</code> of an element that cannot have children, anything but a collection, list, entity or annotated
+  relationship, returns <code>400</code>.</li>
+<li>The values of <code>level</code> and <code>extent</code> are case-insensitive, and an unknown value returns <code>400</code>.</li>
+<li><code>extent</code> applies to every BLOB in the response at any depth, including a BLOB held as an annotation of an annotated
+  relationship element or as a variable of an operation.</li>
+</ul>
+<hr />
+<h2 id="query-language">Query Language</h2>
+<p>twinsphere implements the AAS Query Language as specified in
+<a href="https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.1.3/query-language.html">part 2 of the AAS specification (v3.1.3)&nbsp;⧉</a>
+for shells (<code>POST /query/shells</code>) and submodels (<code>POST /query/submodels</code>).</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The query language endpoints currently require role-based authorization. ABAC (Attribute-Based
+Access Control) is <strong>not yet supported</strong> for query endpoints — all authenticated users with the
+appropriate role can query all data in the tenant. If you rely on ABAC to restrict access to specific
+shells or submodels, be aware that the query endpoints currently bypass those restrictions. ABAC
+support for query endpoints will be added in a future release.</p>
+</div>
+<p>This is our interpretation of some of the ambiguous points:</p>
+<ul>
+<li><code>$contains</code>, <code>$starts-with</code> and <code>$ends-with</code> are case-sensitive.</li>
+<li><code>$regex</code> takes a POSIX regular expression. An invalid pattern returns <code>400</code>.</li>
+</ul>
+<h3 id="supported-fields">Supported Fields</h3>
+<p>The queries support the following fields of the specification. A field reference has the form <code>$&lt;root&gt;#&lt;attribute&gt;</code>,
+with the root <code>$sm</code> (submodel), <code>$sme</code> (submodel element) or <code>$aas</code> (shell).</p>
+<h4 id="submodel-fields-sm">Submodel Fields (<code>$sm</code>)</h4>
+<table>
+<thead>
+<tr>
+<th>Field reference</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$sm#id</code></td>
+<td>Submodel identifier</td>
+</tr>
+<tr>
+<td><code>$sm#idShort</code></td>
+<td>Submodel short identifier</td>
+</tr>
+<tr>
+<td><code>$sm#semanticId</code></td>
+<td>Semantic ID (shortcut for <code>semanticId.keys[0].value</code>)</td>
+</tr>
+<tr>
+<td><code>$sm#semanticId.type</code></td>
+<td>Semantic ID reference type</td>
+</tr>
+<tr>
+<td><code>$sm#semanticId.keys[N].type</code></td>
+<td>Type of the Nth semantic ID key</td>
+</tr>
+<tr>
+<td><code>$sm#semanticId.keys[N].value</code></td>
+<td>Value of the Nth semantic ID key</td>
+</tr>
+<tr>
+<td><code>$sm#semanticId.keys[].type</code></td>
+<td>Type of any semantic ID key</td>
+</tr>
+<tr>
+<td><code>$sm#semanticId.keys[].value</code></td>
+<td>Value of any semantic ID key</td>
+</tr>
+</tbody>
+</table>
+<h4 id="submodel-element-fields-sme">Submodel Element Fields (<code>$sme</code>)</h4>
+<table>
+<thead>
+<tr>
+<th>Field reference</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$sme#idShort</code></td>
+<td>Element short identifier</td>
+</tr>
+<tr>
+<td><code>$sme#value</code></td>
+<td>Element value</td>
+</tr>
+<tr>
+<td><code>$sme#valueType</code></td>
+<td>XSD value type (e.g. <code>xs:string</code>)</td>
+</tr>
+<tr>
+<td><code>$sme#language</code></td>
+<td>Language tag (for MultiLanguageProperty)</td>
+</tr>
+<tr>
+<td><code>$sme#semanticId</code></td>
+<td>Semantic ID (shortcut for <code>semanticId.keys[0].value</code>)</td>
+</tr>
+<tr>
+<td><code>$sme#semanticId.type</code></td>
+<td>Semantic ID reference type</td>
+</tr>
+<tr>
+<td><code>$sme#semanticId.keys[N].type</code></td>
+<td>Type of the Nth semantic ID key</td>
+</tr>
+<tr>
+<td><code>$sme#semanticId.keys[N].value</code></td>
+<td>Value of the Nth semantic ID key</td>
+</tr>
+<tr>
+<td><code>$sme#semanticId.keys[].type</code></td>
+<td>Type of any semantic ID key</td>
+</tr>
+<tr>
+<td><code>$sme#semanticId.keys[].value</code></td>
+<td>Value of any semantic ID key</td>
+</tr>
+</tbody>
+</table>
+<h4 id="shell-fields-aas">Shell Fields (<code>$aas</code>)</h4>
+<!-- markdownlint-disable line-length -->
+
+<table>
+<thead>
+<tr>
+<th>Field reference</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$aas#id</code></td>
+<td>Shell identifier</td>
+</tr>
+<tr>
+<td><code>$aas#idShort</code></td>
+<td>Shell short identifier</td>
+</tr>
+<tr>
+<td><code>$aas#assetInformation.assetKind</code></td>
+<td>Asset kind (<code>Type</code>, <code>Instance</code>, <code>Role</code> or <code>NotApplicable</code>)</td>
+</tr>
+<tr>
+<td><code>$aas#assetInformation.assetType</code></td>
+<td>Asset type</td>
+</tr>
+<tr>
+<td><code>$aas#assetInformation.globalAssetId</code></td>
+<td>Global asset identifier</td>
+</tr>
+<tr>
+<td><code>$aas#assetInformation.specificAssetIds[].name</code></td>
+<td>Specific asset ID name</td>
+</tr>
+<tr>
+<td><code>$aas#assetInformation.specificAssetIds[].value</code></td>
+<td>Specific asset ID value</td>
+</tr>
+<tr>
+<td><code>$aas#assetInformation.specificAssetIds[].externalSubjectId.type</code></td>
+<td>External subject ID reference type</td>
+</tr>
+<tr>
+<td><code>$aas#assetInformation.specificAssetIds[N].name</code></td>
+<td>Name of the Nth specific asset ID</td>
+</tr>
+<tr>
+<td><code>$aas#assetInformation.specificAssetIds[N].value</code></td>
+<td>Value of the Nth specific asset ID</td>
+</tr>
+<tr>
+<td><code>$aas#submodels[].type</code></td>
+<td>Type of submodel reference</td>
+</tr>
+<tr>
+<td><code>$aas#submodels[].keys[].type</code></td>
+<td>Type of reference keys</td>
+</tr>
+<tr>
+<td><code>$aas#submodels[].keys[].value</code></td>
+<td>Value of reference keys</td>
+</tr>
+</tbody>
+</table>
+<!-- markdownlint-enable line-length -->
+
+<p>Where <code>[N]</code> is a zero-based index for positional access and <code>[]</code> matches any position (wildcard).</p>
+<h4 id="twinsphere-extensions">twinsphere Extensions</h4>
+<div class="admonition warning">
+<p class="admonition-title">Not part of the AAS specification</p>
+<p>The following fields are a twinsphere extension. They are not defined by the IDTA query
+language specification (IDTA-01002-3), and other AAS implementations do not support them.
+Queries that use them are not portable.</p>
+</div>
+<!-- markdownlint-disable line-length -->
+
+<table>
+<thead>
+<tr>
+<th>Field reference</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>$sm#kind</code></td>
+<td>Modeling kind (<code>Instance</code> or <code>Template</code>)</td>
+</tr>
+<tr>
+<td><code>$sm#category</code>, <code>$aas#category</code></td>
+<td>Category</td>
+</tr>
+<tr>
+<td><code>$sm#administration.version</code>, <code>$aas#administration.version</code></td>
+<td>Administrative version</td>
+</tr>
+<tr>
+<td><code>$sm#administration.revision</code>, <code>$aas#administration.revision</code></td>
+<td>Administrative revision</td>
+</tr>
+<tr>
+<td><code>$sm#administration.templateId</code>, <code>$aas#administration.templateId</code></td>
+<td>Identifier of the template the entity is based on</td>
+</tr>
+<tr>
+<td><code>$sm#displayName</code>, <code>$aas#displayName</code></td>
+<td>Display name text in any language</td>
+</tr>
+<tr>
+<td><code>$sm#description</code>, <code>$aas#description</code></td>
+<td>Description text in any language</td>
+</tr>
+</tbody>
+</table>
+<!-- markdownlint-enable line-length -->
+
+<p>All operators that work on strings can be used with these fields. A <code>displayName</code> or <code>description</code>
+condition matches if the text of at least one language satisfies it. Substring searches with
+<code>$contains</code>, <code>$starts-with</code> and <code>$ends-with</code> on these two fields are optimized for large data sets.</p>
+<p>Example: find all pump submodels created from a specific template:</p>
+<pre class="highlight"><code class="language-json">{
+  "$condition": {
+    "$and": [
+      {"$eq": [
+        {"$field": "$sm#administration.templateId"},
+        {"$strVal": "https://admin-shell.io/idta/nameplate/3/0/Nameplate"}
+      ]},
+      {"$contains": [{"$field": "$sm#displayName"}, {"$strVal": "Pump"}]}
+    ]
+  }
+}</code></pre>
+<h3 id="error-handling">Error Handling</h3>
+<p>If the query is syntactically or semantically invalid, the endpoint returns HTTP 400 with an error
+message describing what is wrong.</p>
+<hr />
+<h2 id="pagination">Pagination</h2>
+<p>Lists are paged as specified in
+<a href="https://industrialdigitaltwin.io/aas-specifications/IDTA-01002/v3.1.3/http-rest-api/http-rest-api.html#pagination">part 2 of the AAS specification (v3.1.3)&nbsp;⧉</a>:
+<code>limit</code> sets the maximum size of a page, and <code>cursor</code> the position to continue from, which the previous page returns
+in <code>paging_metadata.cursor</code>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../management-resolver/" class="btn btn-neutral float-left" title="ID Resolver"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../cloud-proprietary-features/" class="btn btn-neutral float-right" title="Overview">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+      <p>Copyright &copy; 2025-2026 <a href="https://www.conplement.de/twinsphere" taget="_blank">conplement AG</a></p>
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../management-resolver/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../cloud-proprietary-features/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../js/tabs.js"></script>
+      <script src="../search/main.js"></script>
+      <script src="../js/open_in_new_tab.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
