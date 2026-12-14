@@ -1,6 +1,6 @@
 # AI Agents (MCP)
 
-Your tenant offers a [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server. AI agents such as Claude,
+Your tenant offers a [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server. AI agents such as Claude, ChatGPT,
 GitHub Copilot in Visual Studio Code or Cursor connect to it and look up the digital twins you have access to, so you
 can ask questions about your twins in plain language without knowing the AAS API.
 
@@ -70,7 +70,7 @@ Tokens expire after about an hour, so request a new one in time, or let your MCP
 
 ## Set up your AI agent
 
-The steps below cover Claude, Claude Code, Visual Studio Code and Cursor. Microsoft Copilot Studio is not supported
+The steps below cover Claude, Claude Code, ChatGPT, Visual Studio Code and Cursor. Microsoft Copilot Studio is not supported
 yet. Replace `{mcpUrl}` and `{clientId}` with the values from the Manage UI.
 
 ### Claude (claude.ai, Claude Desktop)
@@ -90,6 +90,26 @@ claude mcp add --transport http twinsphere {mcpUrl} --client-id {clientId}
 Start Claude Code, run `/mcp`, select `twinsphere` and sign in with twinsphere ID. Ask in plain language, for example
 "Which twins have the serial number SN-4711?", or name a tool to call it directly, for example "Call twins_get for
 this twin".
+
+### ChatGPT
+
+Custom MCP servers are available in ChatGPT Business, Enterprise and Edu. An admin or owner adds the server for the
+workspace.
+
+1. Open **Add custom MCP server**, enter a name, for example `twinsphere`, and the MCP URL `{mcpUrl}` as
+   **Server URL**. Keep **OAuth** as **Authentication**.
+2. Open **Advanced OAuth settings**. ChatGPT reads the OAuth endpoints, the resource and the default scope from the
+   server and fills them in.
+3. Under **Client registration**, set **Registration method** to **User-Defined OAuth Client**. Do not use the Client
+   Identifier Metadata Document (CIMD): twinsphere ID does not accept it from ChatGPT yet, and the sign-in fails with
+   `AADSTS10051012`.
+4. Enter `{clientId}` as **OAuth client ID**, leave **OAuth client secret** empty and set **Token endpoint auth
+   method** to `none`.
+5. Under **OpenID support**, turn **OIDC enabled** off. ChatGPT does not need it to call the tools.
+6. Confirm **I understand and want to continue**, create the server and sign in with twinsphere ID.
+
+The sign-in page is on `login.microsoftonline.com`, not on the usual twinsphere ID address. You sign in with the same
+account.
 
 ### Visual Studio Code (GitHub Copilot)
 
@@ -146,4 +166,6 @@ If your tenant has an [IP allowlist](cloud-ip-allowlist.md), it applies to the M
 command line agents such as Claude Code, VS Code and Cursor call from your own network. Agents that run in their
 vendor's cloud call from the vendor's addresses, which you need to add to the allowlist. For claude.ai these are
 `160.79.104.0/21` and `153.61.208.0/20`, see
-[Anthropic's IP addresses](https://docs.anthropic.com/en/api/ip-addresses).
+[Anthropic's IP addresses](https://docs.anthropic.com/en/api/ip-addresses). ChatGPT calls from the ranges OpenAI
+publishes in [chatgpt-connectors.json](https://openai.com/chatgpt-connectors.json); they change from time to time, see
+[OpenAI's IP addresses](https://developers.openai.com/api/docs/guides/ip-addresses).
