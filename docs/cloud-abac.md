@@ -133,10 +133,11 @@ several customers, sites or teams may see, instead of a separate value and polic
 }
 ```
 
-- Spaces around a value are ignored and repeated values count once, so `customer-a, customer-b,customer-a`
-  is the same as `customer-a,customer-b`. The order does not matter. The label itself is kept as written.
+- Spaces around a value are ignored, so `customer-a, customer-b` is the same as `customer-a,customer-b`. The
+  order does not matter. The label itself is kept as written.
 - Values are case sensitive: `customer-a` and `Customer-A` are different values.
-- An empty entry, such as `customer-a,,customer-b` or `customer-a,`, is rejected with `400 Bad Request`.
+- An empty entry, such as `customer-a,,customer-b` or `customer-a,`, a repeated value, such as
+  `customer-a,customer-a`, and a control character are rejected with `400 Bad Request`.
 - A policy value can list several values as well. `*` stands on its own and cannot be part of a list.
 - This applies to the security attributes of shells, submodels and [files](#files) alike. A
   [file filter query](cloud-file-filter-queries.md) for one value finds the files whose label lists it.
@@ -146,11 +147,11 @@ How the values of a policy and a resource have to match depends on the action:
 | Action | Matches when | Policy `customer-a` on resource `customer-a,customer-b` |
 |--------|--------------|----------------------------------------------------------|
 | `READ` | the policy and the resource have **at least one value in common** | matches |
-| `WRITE`, `DELETE` | the policy and the resource have **the same values** | does not match |
+| `WRITE`, `DELETE` | **every value of the resource** is one of the policy's values | does not match |
 
 `WRITE` and `DELETE` therefore need a policy with all values of the resource, for example
-`customer-a,customer-b`. A caller who may change the resources of one customer cannot change a resource
-that other customers can see.
+`customer-a,customer-b`. A policy with more values, such as `customer-a,customer-b,customer-c`, matches as well.
+A caller who may change the resources of one customer cannot change a resource that other customers can see.
 
 Strict matching still applies to the attribute keys: a policy matches only resources with exactly its keys.
 
@@ -171,7 +172,8 @@ so they apply in every tenant of it. Changes take effect within a minute and are
 
 - An attribute has a name of lowercase letters, digits and dashes, starting with a letter. `id` is reserved
   for `${principal.id}`.
-- It has one or more values. A value must not contain a comma or be `*`, and is case sensitive like the labels.
+- It has one or more values. A value must not contain a comma or a control character, be `*` or be given twice,
+  and is case sensitive like the labels.
 - A user or service account also has the attributes of the user groups it belongs to, in that organization: a
   user in the groups `customer = customer-a` and `customer = customer-b` has `customer = customer-a,customer-b`.
   Adding a user to a group or removing it therefore changes what the user may access.
@@ -199,9 +201,9 @@ One policy grants this, and a new customer needs no new policy, only a group wit
 ```
 
 The values of a variable match like any other values: `READ` needs one value in common, `WRITE` and `DELETE`
-need the resource to carry exactly the caller's values. With a `WRITE` policy on `${principal.customer}`, a
+need every value of the resource among the caller's values. With a `WRITE` policy on `${principal.customer}`, a
 member of the group customer-a can change shell A. A user in the groups customer-a and customer-b has both
-values and can change shell B, but no longer shell A.
+values and can change shells A and B, but not C or D, which customer-c can see as well.
 
 `${principal.id}` grants each principal the resources labelled with its own id, for example
 `"twinsphere.io/security-attribute/owner": "${principal.id}"` on a resource with the label
