@@ -13,8 +13,8 @@ The twinsphere Cloud Platform follows the semantic versioning format in the form
 **What's new:**
 
 - **[Security]** **Several values per security attribute** - a security attribute takes a comma-separated list, for
-    example `kunde1,kunde2`. A read policy matches when one of the values matches, a write or delete policy only when
-    it names all of them. See [Multiple Values](cloud-abac.md#multiple-values).
+    example `customer-a,customer-b`. A read policy needs at least one value in common with the resource. A write or
+    delete policy must cover all values of the resource. See [Multiple Values](cloud-abac.md#multiple-values).
 - **[Security]** **Principal attributes and policy variables** - organization owners give users, groups and service
     accounts attributes in the Manage UI, and an access policy refers to them with `${principal.<name>}` or to the
     caller's id with `${principal.id}`. One policy then serves all customers. See
@@ -22,8 +22,9 @@ The twinsphere Cloud Platform follows the semantic versioning format in the form
 
 **Important changes:**
 
-- **[Security]** A comma in the value of a security attribute now separates values, and an empty entry such as
-    `kunde1,,kunde2` is rejected. Values are trimmed, so ` kunde1 ` matches `kunde1`
+- **[Security]** Commas now separate security attribute values. Empty entries such as `customer-a,,customer-b`
+    and duplicate values such as `customer-a,customer-a` are rejected. Spaces around each value
+    are ignored, so `customer-a, customer-b` matches `customer-a,customer-b`.
 
 ---
 

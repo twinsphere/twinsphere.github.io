@@ -116,7 +116,8 @@ security attributes. Unlike Shells and Submodels, file security attributes are d
 The ABAC system uses **strict exact matching** for resource attributes:
 
 - A policy matches a resource **only if** the policy and resource have the **exact same attribute keys**
-- All attribute values must match (policy wildcards `*` match any value, for lists see [Multiple Values](#multiple-values))
+- Each attribute must satisfy the matching rules for the requested action. The policy wildcard `*` matches any value.
+  For lists, see [Multiple Values](#multiple-values).
 - Partial matches are **not allowed** - a policy with 2 attributes will never match a resource with 1 or 3 attributes
 
 **This design ensures predictable access control behavior and prevents accidental access grants.**
@@ -207,11 +208,12 @@ values and can change shells A and B, but not C or D, which customer-c can see a
 
 `${principal.id}` grants each principal the resources labelled with its own id, for example
 `"twinsphere.io/security-attribute/owner": "${principal.id}"` on a resource with the label
-`owner = alice@example.com`. A user's id is the e-mail address in lowercase, a service account's id is its id.
+`owner = alice@example.com`. For users, use the lowercase email address.
+For service accounts, use the service account ID.
 
-A variable stands alone as the value, it cannot be part of a list. A caller who has no value for it, such as a
-principal without the attribute or an anonymous caller, is never granted access by the policy, also when the name
-of the attribute is misspelled. A policy for `$ANONYMOUS` cannot use variables.
+A variable must be the entire policy value and cannot be part of a list. If the caller has no value for the
+variable, the policy grants no access. This applies to anonymous callers, callers without the attribute and
+policies with a misspelled attribute name. A policy for `$ANONYMOUS` cannot use variables.
 
 ### Special Behaviors with ABAC
 
